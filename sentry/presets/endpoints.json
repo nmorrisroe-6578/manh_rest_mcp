@@ -1,0 +1,138 @@
+{
+  "fetch_order": {
+    "method": "POST",
+    "path": "/order/api/order/order/search",
+    "default_payload": {},
+    "description": "Fetch order by criteria",
+    "tags": ["order", "search"],
+    "body_schema": {
+      "type": "object",
+      "description": "Search criteria for fetching orders",
+      "properties": {
+        "OrderIds": {"type": "array", "items": {"type": "string"}},
+        "CustomerEmail": {"type": "string"},
+        "CreatedFrom": {"type": "string", "format": "date-time"},
+        "CreatedTo": {"type": "string", "format": "date-time"}
+      },
+      "additionalProperties": true
+    },
+    "examples": {
+      "request": {"CustomerEmail": "jd@hotmail.com"},
+      "response": {"success": true, "data": {"Orders": []}}
+    },
+    "usage": "Provide one or more filters; empty body returns recent orders",
+    "notes": "Exact filter fields depend on tenant; see API docs for full list"
+  },
+  "create_order_w_actions": {
+    "method": "POST",
+    "path": "/order/api/order/order/save",
+    "default_payload": {
+      "CustomerFirstName": "John",
+      "CustomerLastName": "Doe",
+      "CustomerEmail": "jd@hotmail.com",
+      "CustomerPhone": "(555) 555-5555",
+      "CreatedTimestamp": "2025-01-01T19:18:34.446",
+      "OrderActions": {"IsAlreadyPriced": "false", "IsAlreadyCharged": "true", "IsAlreadyTaxed": "true"},
+      "OrderType": {"OrderTypeId": "CallCenter Order"},
+      "IsConfirmed": true,
+      "Extended": {},
+      "SellingChannel": {"SellingChannelId": "CallCenter"},
+      "CurrencyCode": "TWD",
+      "DocType": {"DocTypeId": "CustomerOrder"},
+      "OrderLine": [
+        {
+          "UOM": "UNIT",
+          "ItemId": "Tops-19691-Blue-L",
+          "DeliveryMethod": {"DeliveryMethodId": "ShipToAddress"},
+          "ShipToAddress": {
+            "Address": {
+              "FirstName": "John",
+              "LastName": "Doe",
+              "Address1": "1302 Riverview Run Lane",
+              "City": "Suwanee",
+              "State": "GA",
+              "PostalCode": "30024",
+              "Country": "US",
+              "Phone": "2815551212",
+              "Email": "yammy@rooster.net"
+            }
+          },
+          "ShippingMethodId": "Standard",
+          "Extended": {},
+          "Quantity": 1
+        }
+      ]
+    },
+    "description": "Create order with default test actions",
+    "tags": ["order", "create"],
+    "body_schema": {
+      "type": "object",
+      "required": ["OrderLine", "DocType", "CurrencyCode", "OrderType"],
+      "properties": {
+        "CustomerFirstName": {"type": "string"},
+        "CustomerLastName": {"type": "string"},
+        "CustomerEmail": {"type": "string", "format": "email"},
+        "CustomerPhone": {"type": "string"},
+        "CreatedTimestamp": {"type": "string", "format": "date-time"},
+        "OrderActions": {"type": "object"},
+        "OrderType": {"type": "object", "properties": {"OrderTypeId": {"type": "string"}}},
+        "IsConfirmed": {"type": "boolean"},
+        "Extended": {"type": "object"},
+        "SellingChannel": {"type": "object", "properties": {"SellingChannelId": {"type": "string"}}},
+        "CurrencyCode": {"type": "string"},
+        "DocType": {"type": "object", "properties": {"DocTypeId": {"type": "string"}}},
+        "OrderLine": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["ItemId", "Quantity"],
+            "properties": {
+              "UOM": {"type": "string"},
+              "ItemId": {"type": "string"},
+              "DeliveryMethod": {"type": "object", "properties": {"DeliveryMethodId": {"type": "string"}}},
+              "ShipToAddress": {"type": "object"},
+              "ShippingMethodId": {"type": "string"},
+              "Extended": {"type": "object"},
+              "Quantity": {"type": "number"}
+            }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "examples": {
+      "request": {
+        "CustomerFirstName": "John",
+        "CustomerLastName": "Doe",
+        "CustomerEmail": "jd@hotmail.com",
+        "OrderType": {"OrderTypeId": "CallCenter Order"},
+        "CurrencyCode": "TWD",
+        "DocType": {"DocTypeId": "CustomerOrder"},
+        "OrderLine": [{"ItemId": "Tops-19691-Blue-L", "Quantity": 1}]
+      },
+      "response": {"success": true, "data": {"OrderId": "{{OrderID}}"}}
+    },
+    "usage": "Start from default_payload and override customer, lines, or flags as needed",
+    "notes": "Set IsConfirmed=true to create and confirm in a single call"
+  },
+  "allocate_order": {
+    "method": "POST",
+    "path": "/order/api/order/order/allocate",
+    "default_payload": {"OrderIds": ["{{OrderID}}"]},
+    "description": "Allocate order for fulfillment",
+    "tags": ["order", "allocate"],
+    "body_schema": {
+      "type": "object",
+      "required": ["OrderIds"],
+      "properties": {
+        "OrderIds": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "examples": {
+      "request": {"OrderIds": ["12345"]},
+      "response": {"success": true, "data": {"Allocated": ["12345"]}}
+    },
+    "usage": "Provide one or more order IDs to allocate",
+    "notes": "Ensure the order is confirmed before allocation"
+  }
+}

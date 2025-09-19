@@ -1,0 +1,54 @@
+"""
+Auto-generated tool from Postman collection.
+POST request to /payment/api/payment/paymentHeader/save?addCreditCard=true
+"""
+
+from typing import Any, Dict, List, Optional
+from pydantic import BaseModel, Field
+from sentry.core.request_wrapper import make_api_request, retry_on_401
+
+
+class CreatePaymentheader1FraudCcParams(BaseModel):
+    """Request model for API call."""
+    orderid: str = Field(default="{{OrderID}}", description="Field: OrderId", alias="OrderId")
+    executionmode: str = Field(default="CalculateAndExecute", description="Field: ExecutionMode", alias="ExecutionMode")
+    paymentmethod: List[Dict[str, Any]] = Field(default=[{'AccountDisplayNumber': 'mc ending in 9999', 'AccountNumber': '555555553339999', 'Amount': '64.00', 'CurrencyCode': 'USD', 'CurrentAuthAmount': '0', 'CurrentRefundAmount': '0', 'CurrentSettledAmount': '0', 'CardExpiryMonth': '10', 'CardExpiryYear': '2028', 'CardType': {'CardTypeId': 'Visa'}, 'GatewayId': 'Simulator', 'IsCopied': False, 'IsModifiable': False, 'IsSuspended': False, 'IsVoided': False, 'NameOnCard': 'John Doe', 'PaymentTransaction': [], 'PaymentType': {'PaymentTypeId': 'Credit Card'}}], description="Field: PaymentMethod", alias="PaymentMethod")
+    session_id: Optional[str] = Field(default=None, description="Session ID for workflow pattern tracking")
+
+    class Config:
+        # Allow population by field name or alias
+        populate_by_name = True
+
+
+@retry_on_401
+def execute(params: CreatePaymentheader1FraudCcParams) -> dict:
+    """
+    POST request to /payment/api/payment/paymentHeader/save?addCreditCard=true
+    
+    Generated from Postman request: Create paymentHeader-1 Fraud CC
+    Method: POST
+    Path: /payment/api/payment/paymentHeader/save?addCreditCard=true
+    """
+    try:
+        # Extract session_id from params if available (for workflow tracking)
+        session_id = getattr(params, 'session_id', None)
+        
+        # make_api_request now returns structured response directly
+        response = make_api_request(
+            method="POST",
+            path="/payment/api/payment/paymentHeader/save?addCreditCard=true",
+            json=params.model_dump(by_alias=True, exclude_none=False, exclude_defaults=False, exclude_unset=False),
+            tool_name="create_paymentheader1_fraud_cc",
+            session_id=session_id
+        )
+        
+        # Response is already structured, just return it
+        return response
+    
+    except Exception as e:
+        return {
+            "success": False,
+            "error": str(e),
+            "method": "POST",
+            "path": "/payment/api/payment/paymentHeader/save?addCreditCard=true"
+        }

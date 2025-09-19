@@ -1,0 +1,1989 @@
+{
+	"info": {
+		"_postman_id": "aa52c62b-e789-4839-aabf-437641d571ef",
+		"name": "Orders",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "34988357"
+	},
+	"item": [
+		{
+			"name": "Fullfillment",
+			"item": [
+				{
+					"name": "Create Order - 1 item",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"function constructVisualizerPayload() {",
+									"    var res = pm.response.json();",
+									"    ",
+									"    // Parse the Order ID from the response",
+									"    var orderId = res.data.OrderId || \"\"; // Assuming OrderId is in data",
+									"    ",
+									"    // Set the Order ID at the collection level only",
+									"    pm.environment.set(\"OrderID\", orderId);",
+									"    ",
+									"    return {response: res}; // Return the response if needed for visualization",
+									"}",
+									"",
+									"constructVisualizerPayload(); // Call the function to execute the script",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"CustomerId\": null,\n    \"CustomerFirstName\": \"John\",\n    \"CustomerLastName\": \"Doe\",\n    \"CustomerEmail\": \"jd@hotmail.com\",\n    \"CustomerPhone\": \"(555) 555-5555\",\n    \"OrderType\": {\n        \"OrderTypeId\": \"CallCenter Order\"\n    },\n    \"IsConfirmed\": true,\n    \"Extended\": {},\n    \"SellingChannel\": {\n        \"SellingChannelId\": \"CallCenter\"\n    },\n    \"CurrencyCode\": \"TWD\",\n    \"DocType\": {\n        \"DocTypeId\": \"CustomerOrder\"\n    },\n    \"OrderLine\": [\n        {\n            \"UOM\": \"UNIT\",\n            \"ItemId\": \"Tops-19691-Blue-L\",\n            \"DeliveryMethod\": {\n                \"DeliveryMethodId\": \"ShipToAddress\"\n            },\n            \"ShipToAddress\": {\n                \"Address\": {\n                    \"FirstName\": \"John\",\n                    \"LastName\": \"Doe\",\n                    \"Address1\": \"1302 Riverview Run Lane\",\n                    \"City\": \"Suwanee\",\n                    \"State\": \"GA\",\n                    \"PostalCode\": \"30024\",\n                    \"Country\": \"US\",\n                    \"Phone\": \"2815551212\",\n                    \"Email\": \"yammy@rooster.net\"\n                }\n            },\n            \"DeliveryMethodSubType\": null,\n            \"ShippingMethodId\": \"Standard\",\n            \"ShipToLocationId\": null,\n            \"ShipFromLocationId\": null,\n            \"FulfillmentSubstitutionType\": null,\n            \"Extended\": {},\n            \"Quantity\": 1,\n            \"QuantityDetail\": null,\n            \"Allocation\": null\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/order/api/order/order/save",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"order",
+								"api",
+								"order",
+								"order",
+								"save"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Order - 2 Item",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"function constructVisualizerPayload() {",
+									"    var res = pm.response.json();",
+									"    ",
+									"    // Parse the Order ID from the response",
+									"    var orderId = res.data.OrderId || \"\"; // Assuming OrderId is in data",
+									"    ",
+									"    // Set the Order ID at the collection level only",
+									"    pm.environment.set(\"OrderID\", orderId);",
+									"    ",
+									"    return {response: res}; // Return the response if needed for visualization",
+									"}",
+									"",
+									"constructVisualizerPayload(); // Call the function to execute the script",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"CustomerId\": null,\n    \"CustomerFirstName\": \"John\",\n    \"CustomerLastName\": \"Doe\",\n    \"CustomerEmail\": \"jd@hotmail.com\",\n    \"CustomerPhone\": \"(555) 555-5555\",\n    \"OrderType\": {\n        \"OrderTypeId\": \"CallCenter Order\"\n    },\n    \"IsConfirmed\": true,\n    \"Extended\": {},\n    \"SellingChannel\": {\n        \"SellingChannelId\": \"CallCenter\"\n    },\n    \"CurrencyCode\": \"TWD\",\n    \"DocType\": {\n        \"DocTypeId\": \"CustomerOrder\"\n    },\n    \"OrderLine\": [\n        {\n            \"UOM\": \"UNIT\",\n            \"ItemId\": \"Tops-19691-Blue-L\",\n            \"DeliveryMethod\": {\n                \"DeliveryMethodId\": \"ShipToAddress\"\n            },\n            \"ShipToAddress\": {\n                \"Address\": {\n                    \"FirstName\": \"John\",\n                    \"LastName\": \"Doe\",\n                    \"Address1\": \"1302 Riverview Run Lane\",\n                    \"City\": \"Suwanee\",\n                    \"State\": \"GA\",\n                    \"PostalCode\": \"30024\",\n                    \"Country\": \"US\",\n                    \"Phone\": \"2815551212\",\n                    \"Email\": \"yammy@rooster.net\"\n                }\n            },\n            \"DeliveryMethodSubType\": null,\n            \"ShippingMethodId\": \"Standard\",\n            \"ShipToLocationId\": null,\n            \"ShipFromLocationId\": null,\n            \"FulfillmentSubstitutionType\": null,\n            \"Extended\": {},\n            \"Quantity\": 1,\n            \"QuantityDetail\": null,\n            \"Allocation\": null\n        },\n        {\n            \"UOM\": \"UNIT\",\n            \"ItemId\": \"Tops-19691-Blue-L\",\n            \"DeliveryMethod\": {\n                \"DeliveryMethodId\": \"ShipToAddress\"\n            },\n            \"ShipToAddress\": {\n                \"Address\": {\n                    \"FirstName\": \"John\",\n                    \"LastName\": \"Doe\",\n                    \"Address1\": \"1302 Riverview Run Lane\",\n                    \"City\": \"Suwanee\",\n                    \"State\": \"GA\",\n                    \"PostalCode\": \"30024\",\n                    \"Country\": \"US\",\n                    \"Phone\": \"2815551212\",\n                    \"Email\": \"yammy@rooster.net\"\n                }\n            },\n            \"DeliveryMethodSubType\": null,\n            \"ShippingMethodId\": \"Standard\",\n            \"ShipToLocationId\": null,\n            \"ShipFromLocationId\": null,\n            \"FulfillmentSubstitutionType\": null,\n            \"Extended\": {},\n            \"Quantity\": 1,\n            \"QuantityDetail\": null,\n            \"Allocation\": null\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/order/api/order/order/save",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"order",
+								"api",
+								"order",
+								"order",
+								"save"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Order w Actions",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"function constructVisualizerPayload() {",
+									"    var res = pm.response.json();",
+									"    ",
+									"    // Parse the Order ID from the response",
+									"    var orderId = res.data.OrderId || \"\"; // Assuming OrderId is in data",
+									"    ",
+									"    // Set the Order ID at the collection level only",
+									"    pm.environment.set(\"OrderID\", orderId);",
+									"    ",
+									"    return {response: res}; // Return the response if needed for visualization",
+									"}",
+									"",
+									"constructVisualizerPayload(); // Call the function to execute the script",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"CustomerId\": null,\n    \"CustomerFirstName\": \"John\",\n    \"CustomerLastName\": \"Doe\",\n    \"CustomerEmail\": \"jd@hotmail.com\",\n    \"CustomerPhone\": \"(555) 555-5555\",\n    \"CreatedTimestamp\": \"2025-01-01T19:18:34.446\",\n    \"OrderActions\": {\n        \"IsAlreadyPriced\": \"false\",\n        \"IsAlreadyCharged\": \"true\",\n        \"IsAlreadyTaxed\": \"true\"\n    },\n    \"OrderType\": {\n        \"OrderTypeId\": \"CallCenter Order\"\n    },\n    \"IsConfirmed\": true,\n    \"Extended\": {},\n    \"SellingChannel\": {\n        \"SellingChannelId\": \"CallCenter\"\n    },\n    \"CurrencyCode\": \"TWD\",\n    \"DocType\": {\n        \"DocTypeId\": \"CustomerOrder\"\n    },\n    \"OrderLine\": [\n        {\n            \"UOM\": \"UNIT\",\n            \"ItemId\": \"Tops-19691-Blue-L\",\n            \"DeliveryMethod\": {\n                \"DeliveryMethodId\": \"ShipToAddress\"\n            },\n            \"ShipToAddress\": {\n                \"Address\": {\n                    \"FirstName\": \"John\",\n                    \"LastName\": \"Doe\",\n                    \"Address1\": \"1302 Riverview Run Lane\",\n                    \"City\": \"Suwanee\",\n                    \"State\": \"GA\",\n                    \"PostalCode\": \"30024\",\n                    \"Country\": \"US\",\n                    \"Phone\": \"2815551212\",\n                    \"Email\": \"yammy@rooster.net\"\n                }\n            },\n            \"DeliveryMethodSubType\": null,\n            \"ShippingMethodId\": \"Standard\",\n            \"ShipToLocationId\": null,\n            \"ShipFromLocationId\": null,\n            \"FulfillmentSubstitutionType\": null,\n            \"Extended\": {},\n            \"Quantity\": 1,\n            \"QuantityDetail\": null,\n            \"Allocation\": null\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/order/api/order/order/save",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"order",
+								"api",
+								"order",
+								"order",
+								"save"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Order W Tax Detail",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"function constructVisualizerPayload() {",
+									"    var res = pm.response.json();",
+									"    ",
+									"    // Parse the Order ID from the response",
+									"    var orderId = res.data.OrderId || \"\"; // Assuming OrderId is in data",
+									"    ",
+									"    // Set the Order ID at the collection level only",
+									"    pm.environment.set(\"OrderID\", orderId);",
+									"    ",
+									"    return {response: res}; // Return the response if needed for visualization",
+									"}",
+									"",
+									"constructVisualizerPayload(); // Call the function to execute the script",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"CustomerId\": null,\n    \"CustomerFirstName\": \"John\",\n    \"CustomerLastName\": \"Doe\",\n    \"CustomerEmail\": \"jd@hotmail.com\",\n    \"CustomerPhone\": \"(555) 555-5555\",\n    \"OrderType\": {\n        \"OrderTypeId\": \"CallCenter Order\"\n    },\n    \"IsConfirmed\": true,\n    \"Extended\": {},\n    \"SellingChannel\": {\n        \"SellingChannelId\": \"CallCenter\"\n    },\n    \"CurrencyCode\": \"TWD\",\n    \"DocType\": {\n        \"DocTypeId\": \"CustomerOrder\"\n    },\n    \"OrderLine\": [\n        {\n            \"UOM\": \"UNIT\",\n            \"ItemId\": \"Tops-19691-Blue-L\",\n            \"DeliveryMethod\": {\n                \"DeliveryMethodId\": \"ShipToAddress\"\n            },\n            \"ShipToAddress\": {\n                \"Address\": {\n                    \"FirstName\": \"John\",\n                    \"LastName\": \"Doe\",\n                    \"Address1\": \"1302 Riverview Run Lane\",\n                    \"City\": \"Suwanee\",\n                    \"State\": \"GA\",\n                    \"PostalCode\": \"30024\",\n                    \"Country\": \"US\",\n                    \"Phone\": \"2815551212\",\n                    \"Email\": \"yammy@rooster.net\"\n                }\n            },\n            \"DeliveryMethodSubType\": null,\n            \"ShippingMethodId\": \"Standard\",\n            \"ShipToLocationId\": null,\n            \"ShipFromLocationId\": null,\n            \"FulfillmentSubstitutionType\": null,\n            \"Extended\": {},\n            \"Quantity\": 1,\n            \"QuantityDetail\": null,\n            \"Allocation\": null,\n            \"OrderLineTaxDetail\": [\n                {\n                    \"TaxDetailId\": \"taxline_00012\",\n                    \"TaxTypeId\": \"SALES\",\n                    \"TaxRequestTypeId\": \"QUOTATION\",\n                    \"TaxableAmount\": \"127.00\",\n                    \"TaxAmount\": \"5.08\",\n                    \"TaxRate\": \"0.04\",\n                    \"Jurisdiction\": \"GEORGIA\",\n                    \"JurisdictionTypeId\": \"STATE\",\n                    \"TaxDate\": \"2016-08-22T10:50:49.473\"\n                },\n                {\n                    \"TaxDetailId\": \"taxline_00013\",\n                    \"TaxTypeId\": \"SALES\",\n                    \"TaxRequestTypeId\": \"QUOTATION\",\n                    \"TaxableAmount\": \"127.0\",\n                    \"TaxAmount\": \"2.54\",\n                    \"TaxRate\": \"0.02\",\n                    \"Jurisdiction\": \"COBB\",\n                    \"JurisdictionTypeId\": \"COUNTY\",\n                    \"TaxDate\": \"2016-08-22T10:50:49.473\"\n                }\n            ]\n        }\n        \n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/order/api/order/order/save",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"order",
+								"api",
+								"order",
+								"order",
+								"save"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Confirm Order",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n   \"OrderId\": \"{{OrderID}}\",\n   \"IsConfirmed\": true\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/order/api/order/order/save",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"order",
+								"api",
+								"order",
+								"order",
+								"save"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add Tax",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n   \"OrderId\": \"{{OrderID}}\",\n    \"TaxOverrideValue\": 7.98 \n\n   \n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/order/api/order/order/save",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"order",
+								"api",
+								"order",
+								"order",
+								"save"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Allocate Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"OrderIds\":[\n        \"{{OrderID}}\"\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/order/api/order/order/allocate",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"order",
+								"api",
+								"order",
+								"order",
+								"allocate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Allocate Order Copy",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"OrderIds\":[\n        \"{{OrderID}}\"\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/order/api/order/order/allocate",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"order",
+								"api",
+								"order",
+								"order",
+								"allocate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Release Order",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"function constructVisualizerPayload() {",
+									"    var res = pm.response.json();",
+									"    ",
+									"    // Parse the Order ID from the response",
+									"    var releaseId = res.data.ReleaseId || \"\"; // Assuming OrderId is in data",
+									"    ",
+									"    // Set the Order ID at the collection level only",
+									"    pm.environment.set(\"ReleaseID\", releaseId);",
+									"    ",
+									"    return {response: res}; // Return the response if needed for visualization",
+									"}",
+									"",
+									"constructVisualizerPayload(); // Call the function to execute the script"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"OrderIds\":[\n        \"{{OrderID}}\"\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/order/api/order/order/release",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"order",
+								"api",
+								"order",
+								"order",
+								"release"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Ship Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"OrderEvent\": [\n        {\n            \"EventTypeId\": \"Ship\",\n            \"FulfillmentInfo\": {\n                \"CarrierCode\": \"UPS\",\n                \"EventDate\": \"2022-11-10T14:08:23.583\",\n                \"PackageDetailId\": \"packdetail1\",\n                \"PackageId\": \"package2\",\n                \"ServiceLevelCode\": \"UPS_GROUND\",\n                \"ShipmentId\": \"Shipment1\",\n                \"TrackingNumber\": \"carrier_tracking_number\"\n            },\n            \"Item\": \"Tops-19691-Blue-L\",\n            \"Quantity\": \"1\",\n            \"UOM\": \"EA\",\n            \"ReleaseId\": \"{{OrderID}}1\",\n            \"ReleaseLineId\": \"1\"\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/order/api/order/orderevent/receive",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"order",
+								"api",
+								"order",
+								"orderevent",
+								"receive"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Short Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"OrderEvent\": [\n        {\n            \"EventTypeId\": \"Ship\",\n            \"FulfillmentInfo\": {\n                \"CarrierCode\": \"UPS\",\n                \"EventDate\": \"2022-11-10T14:08:23.583\",\n                \"PackageDetailId\": \"packdetail1\",\n                \"PackageId\": \"package1\",\n                \"ServiceLevelCode\": \"UPS_GROUND\",\n                \"ShipmentId\": \"Shipment1\",\n                \"TrackingNumber\": \"carrier_tracking_number\"\n            },\n            \"Item\": \"Tops-19691-Blue-L\",\n            \"Quantity\": \"1\",\n            \"UOM\": \"EA\",\n            \"ReleaseId\": \"{{OrderID}}1\",\n            \"ReleaseLineId\": \"1\"\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/order/api/order/orderevent/receive",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"order",
+								"api",
+								"order",
+								"orderevent",
+								"receive"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Order Mod Types",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{url}}/order/api/order/order/orderId/{{OrderID}}/permittedModTypes",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"order",
+								"api",
+								"order",
+								"order",
+								"orderId",
+								"{{OrderID}}",
+								"permittedModTypes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Order Configs",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/order/api/order/orderConfig",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"order",
+								"api",
+								"order",
+								"orderConfig"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel Order Line",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": " {\n    \"OrderType\": {\n        \"OrderTypeId\": \"CallCenter Order\"\n    },\n   \"DocType\": {\n      \"DocTypeId\": \"CustomerOrder\"\n   },\n   \"OrderId\": \"{{OrderID}}\",\n   \"OrderLine\": [\n      {\n         \"OrderLineId\": \"4\",\n         \"UOM\": \"EA\",\n\n         \"Quantity\": \"1\",\n         \"IsCancelled\": true,\n         \"CancelReason\": {\n            \"ReasonId\": \"CancelLine\"\n         },\n         \"CancelComments\": \"Customer changed their mind\"\n      }\n   ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/order/api/order/order/save",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"order",
+								"api",
+								"order",
+								"order",
+								"save"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Fulfillment Config",
+			"item": [
+				{
+					"name": "Fetch Allocation Config",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"let useTemplate = pm.collectionVariables.get(\"UseTemplateMode\");",
+									"    ",
+									"",
+									"if (useTemplate === \"true\") {",
+									"    let template = {",
+									"    };",
+									"    pm.collectionVariables.set(\"DynamicTemplate\", JSON.stringify(template));",
+									"} else {",
+									"    pm.collectionVariables.set(\"DynamicTemplate\", \"null\");",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"Query\": \"\",\r\n    \"Sort\": [\r\n        {\r\n            \"attribute\": \"CreatedTimestamp\",\r\n            \"direction\": \"desc\"\r\n        }\r\n    ],\r\n  \"Template\": {{DynamicTemplate}},\r\n    \"Size\": 10,\r\n    \"Page\": 0\r\n}"
+						},
+						"url": {
+							"raw": "{{url}}/order/api/order/allocationConfig/search",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"order",
+								"api",
+								"order",
+								"allocationConfig",
+								"search"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Payments",
+			"item": [
+				{
+					"name": "Create paymentHeader-1 valid CC",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							},
+							{
+								"key": "logger-name",
+								"value": "payment::com.manh.cp.payment.impl.service::TRACE",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"OrderId\": \"{{OrderID}}\",\n    \"ExecutionMode\": \"CalculateAndExecute\",\n    \"PaymentMethod\": [\n        \n        {\n            \"AccountDisplayNumber\": \"mc ending in 3333\",\n            \"AccountNumber\": \"5555555555553333\",\n            \"Amount\": \"69.99\",\n\n            \"CurrencyCode\": \"USD\",\n            \"CurrentAuthAmount\": \"0\",\n            \"CurrentRefundAmount\": \"0\",\n            \"CurrentSettledAmount\": \"0\",\n            \"CardExpiryMonth\": \"10\",\n            \"CardExpiryYear\": \"2028\",\n            \"CardType\": {\n                \"CardTypeId\": \"Visa\"\n            },\n            \"GatewayId\": \"Simulator\",\n            \"IsCopied\": false,\n            \"IsModifiable\": false,\n            \"IsSuspended\": false,\n            \"IsVoided\": false,\n            \"NameOnCard\": \"John Doe\",\n            \"PaymentTransaction\": [],\n            \"PaymentType\": {\n                \"PaymentTypeId\": \"Credit Card\"\n            }\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/payment/api/payment/paymentHeader/save?addCreditCard=true",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"api",
+								"payment",
+								"paymentHeader",
+								"save"
+							],
+							"query": [
+								{
+									"key": "addCreditCard",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create paymentHeader-1 Fraud CC",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"OrderId\": \"{{OrderID}}\",\n    \"ExecutionMode\": \"CalculateAndExecute\",\n    \"PaymentMethod\": [\n        \n        {\n            \"AccountDisplayNumber\": \"mc ending in 9999\",\n            \"AccountNumber\": \"555555553339999\",\n            \"Amount\": \"64.00\",\n\n            \"CurrencyCode\": \"USD\",\n            \"CurrentAuthAmount\": \"0\",\n            \"CurrentRefundAmount\": \"0\",\n            \"CurrentSettledAmount\": \"0\",\n            \"CardExpiryMonth\": \"10\",\n            \"CardExpiryYear\": \"2028\",\n            \"CardType\": {\n                \"CardTypeId\": \"Visa\"\n            },\n            \"GatewayId\": \"Simulator\",\n            \"IsCopied\": false,\n            \"IsModifiable\": false,\n            \"IsSuspended\": false,\n            \"IsVoided\": false,\n            \"NameOnCard\": \"John Doe\",\n            \"PaymentTransaction\": [],\n            \"PaymentType\": {\n                \"PaymentTypeId\": \"Credit Card\"\n            }\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/payment/api/payment/paymentHeader/save?addCreditCard=true",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"api",
+								"payment",
+								"paymentHeader",
+								"save"
+							],
+							"query": [
+								{
+									"key": "addCreditCard",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create paymentHeader- 1 Valid CC & 1 Fail Settle CC",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"OrderId\": \"{{OrderID}}\",\n    \"ExecutionMode\": \"CalculateAndExecute\",\n    \"PaymentMethod\": [\n        {\n            \"AccountDisplayNumber\": \"visa ending in 3333\",\n            \"AccountNumber\": \"5555555555553333\",\n            \"Amount\": \"30.00\",\n\n            \"CurrencyCode\": \"USD\",\n            \"CurrentAuthAmount\": \"0\",\n            \"CurrentRefundAmount\": \"0\",\n            \"CurrentSettledAmount\": \"0\",\n            \"CardExpiryMonth\": \"10\",\n            \"CardExpiryYear\": \"2028\",\n            \"CardType\": {\n                \"CardTypeId\": \"Visa\"\n            },\n            \"GatewayId\": \"Simulator\",\n            \"IsCopied\": false,\n            \"IsModifiable\": false,\n            \"IsSuspended\": false,\n            \"IsVoided\": false,\n            \"NameOnCard\": \"John Doe\",\n            \"PaymentTransaction\": [],\n            \"PaymentType\": {\n                \"PaymentTypeId\": \"Credit Card\"\n            }\n        },\n        {\n            \"AccountDisplayNumber\": \"Visa ending in 4445\",\n            \"AccountNumber\": \"5555555555554445\",\n            \"Amount\": \"40.00\",\n\n            \"CurrencyCode\": \"USD\",\n            \"CurrentAuthAmount\": \"0\",\n            \"CurrentRefundAmount\": \"0\",\n            \"CurrentSettledAmount\": \"0\",\n            \"CardExpiryMonth\": \"10\",\n            \"CardExpiryYear\": \"2028\",\n            \"CardType\": {\n                \"CardTypeId\": \"Visa\"\n            },\n            \"GatewayId\": \"Simulator\",\n            \"IsCopied\": false,\n            \"IsModifiable\": false,\n            \"IsSuspended\": false,\n            \"IsVoided\": false,\n            \"NameOnCard\": \"John Doe\",\n            \"PaymentTransaction\": [],\n            \"PaymentType\": {\n                \"PaymentTypeId\": \"Credit Card\"\n            }\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/payment/api/payment/paymentHeader/save?addCreditCard=true",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"api",
+								"payment",
+								"paymentHeader",
+								"save"
+							],
+							"query": [
+								{
+									"key": "addCreditCard",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create paymentHeader- 1 Fail Settle CC",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"OrderId\": \"{{OrderID}}\",\n    \"ExecutionMode\": \"CalculateAndExecute\",\n    \"PaymentMethod\": [\n        {\n            \"AccountDisplayNumber\": \"Visa ending in 4445\",\n            \"AccountNumber\": \"5555555555554445\",\n            \"Amount\": \"23.99\",\n\n            \"CurrencyCode\": \"USD\",\n            \"CurrentAuthAmount\": \"0\",\n            \"CurrentRefundAmount\": \"0\",\n            \"CurrentSettledAmount\": \"0\",\n            \"CardExpiryMonth\": \"10\",\n            \"CardExpiryYear\": \"2028\",\n            \"CardType\": {\n                \"CardTypeId\": \"Visa\"\n            },\n            \"GatewayId\": \"Simulator\",\n            \"IsCopied\": false,\n            \"IsModifiable\": false,\n            \"IsSuspended\": false,\n            \"IsVoided\": false,\n            \"NameOnCard\": \"John Doe\",\n            \"PaymentTransaction\": [],\n            \"PaymentType\": {\n                \"PaymentTypeId\": \"Credit Card\"\n            }\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/payment/api/payment/paymentHeader/save?addCreditCard=true",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"api",
+								"payment",
+								"paymentHeader",
+								"save"
+							],
+							"query": [
+								{
+									"key": "addCreditCard",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create paymentHeader- 2 Fail Settle CC",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"OrderId\": \"{{OrderID}}\",\n    \"ExecutionMode\": \"CalculateAndExecute\",\n    \"PaymentMethod\": [\n        {\n            \"AccountDisplayNumber\": \"Visa ending in 4445\",\n            \"AccountNumber\": \"5555555555554445\",\n            \"Amount\": \"30.00\",\n\n            \"CurrencyCode\": \"USD\",\n            \"CurrentAuthAmount\": \"0\",\n            \"CurrentRefundAmount\": \"0\",\n            \"CurrentSettledAmount\": \"0\",\n            \"CardExpiryMonth\": \"10\",\n            \"CardExpiryYear\": \"2028\",\n            \"CardType\": {\n                \"CardTypeId\": \"Visa\"\n            },\n            \"GatewayId\": \"Simulator\",\n            \"IsCopied\": false,\n            \"IsModifiable\": false,\n            \"IsSuspended\": false,\n            \"IsVoided\": false,\n            \"NameOnCard\": \"John Doe\",\n            \"PaymentTransaction\": [],\n            \"PaymentType\": {\n                \"PaymentTypeId\": \"Credit Card\"\n            }\n        },\n        {\n            \"AccountDisplayNumber\": \"Visa ending in 2532\",\n            \"AccountNumber\": \"324552523525232532\",\n            \"Amount\": \"33.99\",\n\n            \"CurrencyCode\": \"USD\",\n            \"CurrentAuthAmount\": \"0\",\n            \"CurrentRefundAmount\": \"0\",\n            \"CurrentSettledAmount\": \"0\",\n            \"CardExpiryMonth\": \"10\",\n            \"CardExpiryYear\": \"2028\",\n            \"CardType\": {\n                \"CardTypeId\": \"Visa\"\n            },\n            \"GatewayId\": \"Simulator\",\n            \"IsCopied\": false,\n            \"IsModifiable\": false,\n            \"IsSuspended\": false,\n            \"IsVoided\": false,\n            \"NameOnCard\": \"John Doe\",\n            \"PaymentTransaction\": [],\n            \"PaymentType\": {\n                \"PaymentTypeId\": \"Credit Card\"\n            }\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/payment/api/payment/paymentHeader/save?addCreditCard=true",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"api",
+								"payment",
+								"paymentHeader",
+								"save"
+							],
+							"query": [
+								{
+									"key": "addCreditCard",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create paymentHeader- 1 Valid CC & 2 Fail Settle CC",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"OrderId\": \"{{OrderID}}\",\n    \"ExecutionMode\": \"CalculateAndExecute\",\n    \"PaymentMethod\": [\n        {\n            \"AccountDisplayNumber\": \"visa ending in 3333\",\n            \"AccountNumber\": \"5555555555553333\",\n            \"Amount\": \"39.60\",\n            \"CurrencyCode\": \"USD\",\n            \"CurrentAuthAmount\": \"0\",\n            \"CurrentRefundAmount\": \"0\",\n            \"CurrentSettledAmount\": \"0\",\n            \"CardExpiryMonth\": \"10\",\n            \"CardExpiryYear\": \"2028\",\n            \"CardType\": {\n                \"CardTypeId\": \"Visa\"\n            },\n            \"GatewayId\": \"Simulator\",\n            \"IsCopied\": false,\n            \"IsModifiable\": false,\n            \"IsSuspended\": false,\n            \"IsVoided\": false,\n            \"NameOnCard\": \"John Doe\",\n            \"PaymentTransaction\": [],\n            \"PaymentType\": {\n                \"PaymentTypeId\": \"Credit Card\"\n            }\n        },\n        {\n            \"AccountDisplayNumber\": \"Visa ending in 4445\",\n            \"AccountNumber\": \"5555555555554445\",\n            \"Amount\": \"15.40\",\n            \"CurrencyCode\": \"USD\",\n            \"CurrentAuthAmount\": \"0\",\n            \"CurrentRefundAmount\": \"0\",\n            \"CurrentSettledAmount\": \"0\",\n            \"CardExpiryMonth\": \"10\",\n            \"CardExpiryYear\": \"2028\",\n            \"CardType\": {\n                \"CardTypeId\": \"Visa\"\n            },\n            \"GatewayId\": \"Simulator\",\n            \"IsCopied\": false,\n            \"IsModifiable\": false,\n            \"IsSuspended\": false,\n            \"IsVoided\": false,\n            \"NameOnCard\": \"John Doe\",\n            \"PaymentTransaction\": [],\n            \"PaymentType\": {\n                \"PaymentTypeId\": \"Credit Card\"\n            }\n        },\n        {\n            \"AccountDisplayNumber\": \"Visa ending in 5100\",\n            \"AccountNumber\": \"5105105105105100\",\n            \"Amount\": \"5.00\",\n            \"CurrencyCode\": \"USD\",\n            \"CurrentAuthAmount\": \"0\",\n            \"CurrentRefundAmount\": \"0\",\n            \"CurrentSettledAmount\": \"0\",\n            \"CardExpiryMonth\": \"10\",\n            \"CardExpiryYear\": \"2028\",\n            \"CardType\": {\n                \"CardTypeId\": \"Visa\"\n            },\n            \"GatewayId\": \"Simulator\",\n            \"IsCopied\": false,\n            \"IsModifiable\": false,\n            \"IsSuspended\": false,\n            \"IsVoided\": false,\n            \"NameOnCard\": \"John Doe\",\n            \"PaymentTransaction\": [],\n            \"PaymentType\": {\n                \"PaymentTypeId\": \"Credit Card\"\n            }\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/payment/api/payment/paymentHeader/save?addCreditCard=true",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"api",
+								"payment",
+								"paymentHeader",
+								"save"
+							],
+							"query": [
+								{
+									"key": "addCreditCard",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create paymentRequest",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"PaymentRequestId\": \"{{OrderID}}4\",\n    \"OrderId\": \"{{OrderID}}\",\n    \"ExecutionMode\": \"CalculateAndExecute\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/payment/api/payment/paymentRequest",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"api",
+								"payment",
+								"paymentRequest"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch paymentHeader",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{url}}/payment/api/payment/paymentHeader?query=\"OrderId='{{OrderID}}'\"",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"api",
+								"payment",
+								"paymentHeader"
+							],
+							"query": [
+								{
+									"key": "size",
+									"value": "1500",
+									"disabled": true
+								},
+								{
+									"key": "query",
+									"value": "\"OrderId='{{OrderID}}'\""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Trigger Payment Processing",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"PaymentRequestId\": \"{{OrderID}}9\",\n  \"OrderId\": \"{{OrderID}}\",\n  \"ExecutionMode\": \"CalculateAndExecute\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/payment/api/payment/paymentRequest",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"api",
+								"payment",
+								"paymentRequest"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch Gateway Info",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{url}}/payment/api/payment/gateway/gatewayId/search",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"api",
+								"payment",
+								"gateway",
+								"gatewayId",
+								"search"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Search Gateways",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"Query\": \"\",\n    \"Size\": 5,\n    \"Template\": {\n        \"GatewayId\": null,\n        \"Account\": {\n            \"AccountAttribute\": {\n                \"Name\": null,\n                \"Value\": null\n            },\n            \"AccountEncryptedAttribute\": {\n                \"Name\": null,\n                \"Value\": null\n            }\n        },\n        \"GatewayAttribute\": {\n            \"Key\": null,\n            \"Value\": null\n        }\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/payment/api/payment/gateway/search",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"api",
+								"payment",
+								"gateway",
+								"search"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Moncler Issue",
+			"item": [
+				{
+					"name": "Create Order-Moncler Issue",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"function constructVisualizerPayload() {",
+									"    var res = pm.response.json();",
+									"    ",
+									"    // Parse the Order ID from the response",
+									"    var orderId = res.data.OrderId || \"\"; // Assuming OrderId is in data",
+									"    ",
+									"    // Set the Order ID at the collection level only",
+									"    pm.collectionVariables.set(\"OrderID\", orderId);",
+									"    ",
+									"    return {response: res}; // Return the response if needed for visualization",
+									"}",
+									"",
+									"constructVisualizerPayload(); // Call the function to execute the script",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"AlternateOrderId\": \"\",\n    \"CapturedDate\": \"2024-12-17T10:15:30\",\n    \"CurrencyCode\": \"USD\",\n    \"CustomerEmail\": \"gpadilla@manh.com\",\n    \"CustomerFirstName\": \"Gustavo\",\n    \"CustomerLastName\": \"Padilla\",\n    \"CustomerId\": \"gpadilla@manh.com\",\n    \"CustomerPhone\": \"2025013001\",\n    \"CustomerTypeId\": \"GUEST\",\n    \"IsConfirmed\": true,\n    \"OrderActions\": {\n        \"IsAlreadyPriced\": true,\n        \"IsAlreadyTaxed\": true,\n        \"IsAlreadyCharged\": true,\n        \"IsImport\": false\n    },\n    \"OrderLocale\": \"en\",\n    \"SellingChannel\": {\n        \"SellingChannelId\": \"CallCenter\"\n    },\n    \"DocType\": {\n        \"DocTypeId\": \"CustomerOrder\"\n    },\n    \"OrderChargeDetail\": [\n        {\n            \"IsTaxIncluded\": false,\n            \"ChargeReferenceId\": \"PercOff\",\n            \"Reason\": {\n                \"ReasonId\": \"Discount_Other\"\n            },\n            \"TaxCode\": \"Discount\",\n            \"IsReturnCharge\": false,\n            \"ChargeDetailId\": \"\",\n            \"ChargePercent\": -90,\n            \"ChargeTotal\": \"\",\n            \"Comments\": \"\",\n            \"TaxableAmount\": null,\n            \"RequestedAmount\": null,\n            \"IsOverridden\": false,\n            \"IsPostReturn\": false,\n            \"IsOrderDiscount\": false,\n            \"ChargeSubType\": null,\n            \"ChargeSequence\": 0,\n            \"IsInformational\": false,\n            \"DiscountOn\": {\n                \"DiscountOnId\": \"Order\"\n            },\n            \"ChargeType\": {\n                \"ChargeTypeId\": \"Appeasement\"\n            }\n        }\n    ],\n    \"OrderLine\": [\n        {\n            \"DeliveryMethod\": {\n                \"DeliveryMethodId\": \"ShipToAddress\"\n            },\n            \"FulfillmentGroupId\": \"ITPACAdvInv0031\",\n            \"IsExchangeable\": true,\n            \"IsGift\": false,\n            \"IsHazmat\": false,\n            \"IsReturnable\": true,\n            \"IsTaxIncluded\": true,\n            \"ItemId\": \"Diamond_Pendant-99100-Blue-L\",\n            \"ItemTaxCode\": \"standard\",\n            \"OrderLineId\": \"1\",\n            \"OrderLineTotal\": 1000.00,\n            \"ProductClass\": \"Coat\",\n            \"Quantity\": 1.0,\n            \"ShippingMethodId\": \"STD\",\n            \"TotalTaxes\": 210.00,\n            \"UOM\": \"EA\",\n            \"UnitPrice\": 1000.00,\n            \"OrderLineChargeDetail\": [\n                {\n                    \"ChargeReferenceId\": \"Packaging\",\n                    \"ChargeTotal\": 0.0,\n                    \"ChargeType\": {\n                        \"ChargeTypeId\": \"Value Added Services\"\n                    },\n                    \"ChargeDisplayName\": \"lessisenough\"\n                }\n            ],\n            \"ShipToAddress\": {\n                \"Address\": {\n                    \"Email\": \"gpadilla@manh.com\",\n                    \"FirstName\": \"Gustavo\",\n                    \"State\": \"IT\",\n                    \"Phone\": \"123456789\",\n                    \"Address2\": null,\n                    \"Address3\": null,\n                    \"Country\": \"IT\",\n                    \"PostalCode\": \"21012\",\n                    \"LastName\": \"Padilla\",\n                    \"Address1\": \"Via Filodrammatici, 2\",\n                    \"City\": \"Milano\"\n                }\n            },\n            \"OrderLineTaxDetail\": {\n                \"IsInformational\": true,\n                \"TaxableAmount\": 1000.00,\n                \"TaxAmount\": 210.00,\n                \"TaxRate\": 0.21,\n                \"TaxTypeId\": \"VAT\"\n            }\n        },\n        {\n            \"DeliveryMethod\": {\n                \"DeliveryMethodId\": \"ShipToAddress\"\n            },\n            \"FulfillmentGroupId\": \"ITPACAdvInv0031\",\n            \"IsExchangeable\": true,\n            \"IsGift\": false,\n            \"IsHazmat\": false,\n            \"IsReturnable\": true,\n            \"IsTaxIncluded\": true,\n            \"ItemColorDescription\": \"BLUE & WHITE\",\n            \"ItemDescription\": \"Kickstream High Rain Boots\",\n            \"ItemId\": \"Diamond_Pendant-99100-Blue-L\",\n            \"ItemSize\": \"39\",\n            \"ItemShortDescription\": \"Kickstream High Rain Boots\",\n            \"ItemTaxCode\": \"standard\",\n            \"OrderLineId\": \"2\",\n            \"OrderLineTotal\": 1000.00,\n            \"ProductClass\": \"Coat\",\n            \"Quantity\": 1.0,\n            \"ShippingMethodId\": \"STD\",\n            \"TotalTaxes\": 210.00,\n            \"UOM\": \"EA\",\n            \"UnitPrice\": 1000.00,\n            \"OrderLineVASInstructions\": [\n                {\n                    \"VasTypeId\": \"Packaging\",\n                    \"VasOptionId\": \"lessisenough\"\n                }\n            ],\n            \"OrderLineChargeDetail\": [\n                {\n                    \"ChargeReferenceId\": \"Packaging\",\n                    \"ChargeTotal\": 0.0,\n                    \"ChargeType\": {\n                        \"ChargeTypeId\": \"Value Added Services\"\n                    },\n                    \"ChargeDisplayName\": \"lessisenough\"\n                }\n            ],\n            \"ShipToAddress\": {\n                \"Address\": {\n                    \"Email\": \"gpadilla@manh.com\",\n                    \"FirstName\": \"Gustavo\",\n                    \"State\": \"IT\",\n                    \"Phone\": \"123456789\",\n                    \"Address2\": null,\n                    \"Address3\": null,\n                    \"Country\": \"IT\",\n                    \"PostalCode\": \"21012\",\n                    \"LastName\": \"Padilla\",\n                    \"Address1\": \"Via Filodrammatici, 2\",\n                    \"City\": \"Milano\"\n                }\n            },\n            \"OrderLineTaxDetail\": {\n                \"IsInformational\": true,\n                \"TaxableAmount\": 1000.00,\n                \"TaxAmount\": 210.00,\n                \"TaxRate\": 0.21,\n                \"TaxTypeId\": \"VAT\"\n            }\n        },\n        {\n            \"DeliveryMethod\": {\n                \"DeliveryMethodId\": \"ShipToAddress\"\n            },\n            \"FulfillmentGroupId\": \"ITPACAdvInv0031\",\n            \"IsExchangeable\": true,\n            \"IsGift\": false,\n            \"IsHazmat\": false,\n            \"IsReturnable\": true,\n            \"IsTaxIncluded\": true,\n            \"ItemColorDescription\": \"BLUE & WHITE\",\n            \"ItemDescription\": \"Kickstream High Rain Boots\",\n            \"ItemId\": \"Diamond_Pendant-99100-Blue-L\",\n            \"ItemSize\": \"39\",\n            \"ItemShortDescription\": \"Kickstream High Rain Boots\",\n            \"ItemTaxCode\": \"standard\",\n            \"OrderLineId\": \"3\",\n            \"OrderLineTotal\": 1000.00,\n            \"ProductClass\": \"Coat\",\n            \"Quantity\": 1.0,\n            \"ShippingMethodId\": \"STD\",\n            \"TotalTaxes\": 210.00,\n            \"UOM\": \"EA\",\n            \"UnitPrice\": 1000.00,\n            \"OrderLineVASInstructions\": [\n                {\n                    \"VasTypeId\": \"Packaging\",\n                    \"VasOptionId\": \"lessisenough\"\n                }\n            ],\n            \"OrderLineChargeDetail\": [\n                {\n                    \"ChargeReferenceId\": \"Packaging\",\n                    \"ChargeTotal\": 0.0,\n                    \"ChargeType\": {\n                        \"ChargeTypeId\": \"Value Added Services\"\n                    },\n                    \"ChargeDisplayName\": \"lessisenough\"\n                }\n            ],\n            \"ShipToAddress\": {\n                \"Address\": {\n                    \"Email\": \"gpadilla@manh.com\",\n                    \"FirstName\": \"Gustavo\",\n                    \"State\": \"IT\",\n                    \"Phone\": \"123456789\",\n                    \"Address2\": null,\n                    \"Address3\": null,\n                    \"Country\": \"IT\",\n                    \"PostalCode\": \"21012\",\n                    \"LastName\": \"Padilla\",\n                    \"Address1\": \"Via Filodrammatici, 2\",\n                    \"City\": \"Milano\"\n                }\n            },\n            \"OrderLineTaxDetail\": {\n                \"IsInformational\": true,\n                \"TaxableAmount\": 1000.00,\n                \"TaxAmount\": 210.00,\n                \"TaxRate\": 0.21,\n                \"TaxTypeId\": \"VAT\"\n            }\n        },\n        {\n            \"DeliveryMethod\": {\n                \"DeliveryMethodId\": \"ShipToAddress\"\n            },\n            \"FulfillmentGroupId\": \"ITPACAdvInv0031\",\n            \"IsExchangeable\": true,\n            \"IsGift\": false,\n            \"IsHazmat\": false,\n            \"IsReturnable\": true,\n            \"IsTaxIncluded\": true,\n            \"ItemColorDescription\": \"BLUE & WHITE\",\n            \"ItemDescription\": \"Kickstream High Rain Boots\",\n            \"ItemId\": \"Diamond_Pendant-99100-Blue-L\",\n            \"ItemSize\": \"39\",\n            \"ItemShortDescription\": \"Kickstream High Rain Boots\",\n            \"ItemTaxCode\": \"standard\",\n            \"OrderLineId\": \"4\",\n            \"OrderLineTotal\": 1000.00,\n            \"ProductClass\": \"Coat\",\n            \"Quantity\": 1.0,\n            \"ShippingMethodId\": \"STD\",\n            \"TotalTaxes\": 210.00,\n            \"UOM\": \"EA\",\n            \"UnitPrice\": 1000.00,\n            \"OrderLineVASInstructions\": [\n                {\n                    \"VasTypeId\": \"Packaging\",\n                    \"VasOptionId\": \"lessisenough\"\n                }\n            ],\n            \"OrderLineChargeDetail\": [\n                {\n                    \"ChargeReferenceId\": \"Packaging\",\n                    \"ChargeTotal\": 0.0,\n                    \"ChargeType\": {\n                        \"ChargeTypeId\": \"Value Added Services\"\n                    },\n                    \"ChargeDisplayName\": \"lessisenough\"\n                }\n            ],\n            \"ShipToAddress\": {\n                \"Address\": {\n                    \"Email\": \"gpadilla@manh.com\",\n                    \"FirstName\": \"Gustavo\",\n                    \"State\": \"IT\",\n                    \"Phone\": \"123456789\",\n                    \"Address2\": null,\n                    \"Address3\": null,\n                    \"Country\": \"IT\",\n                    \"PostalCode\": \"21012\",\n                    \"LastName\": \"Padilla\",\n                    \"Address1\": \"Via Filodrammatici, 2\",\n                    \"City\": \"Milano\"\n                }\n            },\n            \"OrderLineTaxDetail\": {\n                \"IsInformational\": true,\n                \"TaxableAmount\": 1000.00,\n                \"TaxAmount\": 210.00,\n                \"TaxRate\": 0.21,\n                \"TaxTypeId\": \"VAT\"\n            }\n        }\n    ],\n    \"OrderType\": {\n        \"OrderTypeId\": \"CallCenter Order\"\n    },\n    \"Payment\": [\n        {\n            \"PaymentMethod\": [\n                {\n                    \"Amount\": 400.00,\n                    \"CurrencyCode\": \"USD\",\n                    \"CurrentAuthAmount\": 400.00,\n                    \"CurrentFailedAmount\": 0,\n                    \"CurrentRefundAmount\": 0,\n                    \"CurrentSettledAmount\": 400.00,\n                    \"GatewayId\": \"Simulator\",\n                    \"IsCopied\": false,\n                    \"IsModifiable\": false,\n                    \"IsSuspended\": false,\n                    \"PaymentMethodId\": \"\",\n                    \"PaymentTransaction\": [\n                        {\n                            \"PaymentTransactionId\": \"J4CFPKQWFF53W4V6\",\n                            \"PaymentResponseStatus\": {\n                                \"PaymentResponseStatusId\": \"Success\"\n                            },\n                            \"ProcessedAmount\": 400.00,\n                            \"ReconciliationId\": \"J4CFPKQWFF53W4V6\",\n                            \"RequestId\": \"J4CFPKQWFF53W4V6\",\n                            \"RequestedAmount\": 400.00,\n                            \"Status\": {\n                                \"PaymentTransactionStatusId\": \"Closed\"\n                            },\n                            \"TransactionType\": {\n                                \"PaymentTransactionTypeId\": \"Settlement\"\n                            },\n                            \"PaymentTransmissionStatus\": {\n                                \"PaymentTransmissionStatusId\": \"Closed\"\n                            }\n                        }\n                    ],\n                    \"PaymentType\": {\n                        \"PaymentTypeId\": \"Credit Card\"\n                    }\n                }\n            ]\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/order/api/order/order/save",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"order",
+								"api",
+								"order",
+								"order",
+								"save"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Order-Moncler Issue Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"function constructVisualizerPayload() {",
+									"    var res = pm.response.json();",
+									"",
+									"    // Parse the Order ID from the response",
+									"    var orderId = res.data.OrderId || \"\"; // Assuming OrderId is in data",
+									"",
+									"    // Set the Order ID at the environment level",
+									"    pm.environment.set(\"OrderID\", orderId);",
+									"",
+									"    return {response: res}; // Return the response if needed for visualization",
+									"}",
+									"",
+									"constructVisualizerPayload(); // Call the function to execute the script",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"AlternateOrderId\": \"\",\n    \"CapturedDate\": \"2024-12-17T10:15:30\",\n    \"CurrencyCode\": \"USD\",\n    \"CustomerEmail\": \"gpadilla@manh.com\",\n    \"CustomerFirstName\": \"Gustavo\",\n    \"CustomerLastName\": \"Padilla\",\n    \"CustomerId\": \"gpadilla@manh.com\",\n    \"CustomerPhone\": \"2025013001\",\n    \"CustomerTypeId\": \"GUEST\",\n    \"IsConfirmed\": true,\n    \"OrderActions\": {\n        \"IsAlreadyPriced\": true,\n        \"IsAlreadyTaxed\": true,\n        \"IsAlreadyCharged\": true,\n        \"IsImport\": false\n    },\n    \"OrderLocale\": \"en\",\n    \"SellingChannel\": {\n        \"SellingChannelId\": \"CallCenter\"\n    },\n    \"DocType\": {\n        \"DocTypeId\": \"CustomerOrder\"\n    },\n    \"OrderChargeDetail\": [\n        {\n            \"IsTaxIncluded\": false,\n            \"ChargeReferenceId\": \"PercOff\",\n            \"Reason\": {\n                \"ReasonId\": \"Discount_Other\"\n            },\n            \"TaxCode\": \"Discount\",\n            \"IsReturnCharge\": false,\n            \"ChargeDetailId\": \"\",\n            \"ChargePercent\": -90,\n            \"ChargeTotal\": \"\",\n            \"Comments\": \"\",\n            \"TaxableAmount\": null,\n            \"RequestedAmount\": null,\n            \"IsOverridden\": false,\n            \"IsPostReturn\": false,\n            \"IsOrderDiscount\": false,\n            \"ChargeSubType\": null,\n            \"ChargeSequence\": 0,\n            \"IsInformational\": false,\n            \"DiscountOn\": {\n                \"DiscountOnId\": \"Order\"\n            },\n            \"ChargeType\": {\n                \"ChargeTypeId\": \"Appeasement\"\n            }\n        }\n    ],\n    \"OrderLine\": [\n        {\n            \"DeliveryMethod\": {\n                \"DeliveryMethodId\": \"ShipToAddress\"\n            },\n            \"FulfillmentGroupId\": \"ITPACAdvInv0031\",\n            \"IsExchangeable\": true,\n            \"IsGift\": false,\n            \"IsHazmat\": false,\n            \"IsReturnable\": true,\n            \"IsTaxIncluded\": true,\n            \"ItemId\": \"Diamond_Pendant-99100-Blue-L\",\n            \"ItemTaxCode\": \"standard\",\n            \"OrderLineId\": \"1\",\n            \"OrderLineTotal\": 1000.00,\n            \"ProductClass\": \"Coat\",\n            \"Quantity\": 1.0,\n            \"ShippingMethodId\": \"STD\",\n            \"TotalTaxes\": 210.00,\n            \"UOM\": \"EA\",\n            \"UnitPrice\": 1000.00,\n            \"OrderLineChargeDetail\": [\n                {\n                    \"ChargeReferenceId\": \"Packaging\",\n                    \"ChargeTotal\": 0.0,\n                    \"ChargeType\": {\n                        \"ChargeTypeId\": \"Value Added Services\"\n                    },\n                    \"ChargeDisplayName\": \"lessisenough\"\n                }\n            ],\n            \"ShipToAddress\": {\n                \"Address\": {\n                    \"Email\": \"gpadilla@manh.com\",\n                    \"FirstName\": \"Gustavo\",\n                    \"State\": \"IT\",\n                    \"Phone\": \"123456789\",\n                    \"Address2\": null,\n                    \"Address3\": null,\n                    \"Country\": \"IT\",\n                    \"PostalCode\": \"21012\",\n                    \"LastName\": \"Padilla\",\n                    \"Address1\": \"Via Filodrammatici, 2\",\n                    \"City\": \"Milano\"\n                }\n            },\n            \"OrderLineTaxDetail\": {\n                \"IsInformational\": true,\n                \"TaxableAmount\": 1000.00,\n                \"TaxAmount\": 210.00,\n                \"TaxRate\": 0.21,\n                \"TaxTypeId\": \"VAT\"\n            }\n        },\n        {\n            \"DeliveryMethod\": {\n                \"DeliveryMethodId\": \"ShipToAddress\"\n            },\n            \"FulfillmentGroupId\": \"ITPACAdvInv0031\",\n            \"IsExchangeable\": true,\n            \"IsGift\": false,\n            \"IsHazmat\": false,\n            \"IsReturnable\": true,\n            \"IsTaxIncluded\": true,\n            \"ItemColorDescription\": \"BLUE & WHITE\",\n            \"ItemDescription\": \"Kickstream High Rain Boots\",\n            \"ItemId\": \"Diamond_Pendant-99100-Blue-L\",\n            \"ItemSize\": \"39\",\n            \"ItemShortDescription\": \"Kickstream High Rain Boots\",\n            \"ItemTaxCode\": \"standard\",\n            \"OrderLineId\": \"2\",\n            \"OrderLineTotal\": 1000.00,\n            \"ProductClass\": \"Coat\",\n            \"Quantity\": 1.0,\n            \"ShippingMethodId\": \"STD\",\n            \"TotalTaxes\": 210.00,\n            \"UOM\": \"EA\",\n            \"UnitPrice\": 1000.00,\n            \"OrderLineVASInstructions\": [\n                {\n                    \"VasTypeId\": \"Packaging\",\n                    \"VasOptionId\": \"lessisenough\"\n                }\n            ],\n            \"OrderLineChargeDetail\": [\n                {\n                    \"ChargeReferenceId\": \"Packaging\",\n                    \"ChargeTotal\": 0.0,\n                    \"ChargeType\": {\n                        \"ChargeTypeId\": \"Value Added Services\"\n                    },\n                    \"ChargeDisplayName\": \"lessisenough\"\n                }\n            ],\n            \"ShipToAddress\": {\n                \"Address\": {\n                    \"Email\": \"gpadilla@manh.com\",\n                    \"FirstName\": \"Gustavo\",\n                    \"State\": \"IT\",\n                    \"Phone\": \"123456789\",\n                    \"Address2\": null,\n                    \"Address3\": null,\n                    \"Country\": \"IT\",\n                    \"PostalCode\": \"21012\",\n                    \"LastName\": \"Padilla\",\n                    \"Address1\": \"Via Filodrammatici, 2\",\n                    \"City\": \"Milano\"\n                }\n            },\n            \"OrderLineTaxDetail\": {\n                \"IsInformational\": true,\n                \"TaxableAmount\": 1000.00,\n                \"TaxAmount\": 210.00,\n                \"TaxRate\": 0.21,\n                \"TaxTypeId\": \"VAT\"\n            }\n        },\n        {\n            \"DeliveryMethod\": {\n                \"DeliveryMethodId\": \"ShipToAddress\"\n            },\n            \"FulfillmentGroupId\": \"ITPACAdvInv0031\",\n            \"IsExchangeable\": true,\n            \"IsGift\": false,\n            \"IsHazmat\": false,\n            \"IsReturnable\": true,\n            \"IsTaxIncluded\": true,\n            \"ItemColorDescription\": \"BLUE & WHITE\",\n            \"ItemDescription\": \"Kickstream High Rain Boots\",\n            \"ItemId\": \"Diamond_Pendant-99100-Blue-L\",\n            \"ItemSize\": \"39\",\n            \"ItemShortDescription\": \"Kickstream High Rain Boots\",\n            \"ItemTaxCode\": \"standard\",\n            \"OrderLineId\": \"3\",\n            \"OrderLineTotal\": 1000.00,\n            \"ProductClass\": \"Coat\",\n            \"Quantity\": 1.0,\n            \"ShippingMethodId\": \"STD\",\n            \"TotalTaxes\": 210.00,\n            \"UOM\": \"EA\",\n            \"UnitPrice\": 1000.00,\n            \"OrderLineVASInstructions\": [\n                {\n                    \"VasTypeId\": \"Packaging\",\n                    \"VasOptionId\": \"lessisenough\"\n                }\n            ],\n            \"OrderLineChargeDetail\": [\n                {\n                    \"ChargeReferenceId\": \"Packaging\",\n                    \"ChargeTotal\": 0.0,\n                    \"ChargeType\": {\n                        \"ChargeTypeId\": \"Value Added Services\"\n                    },\n                    \"ChargeDisplayName\": \"lessisenough\"\n                }\n            ],\n            \"ShipToAddress\": {\n                \"Address\": {\n                    \"Email\": \"gpadilla@manh.com\",\n                    \"FirstName\": \"Gustavo\",\n                    \"State\": \"IT\",\n                    \"Phone\": \"123456789\",\n                    \"Address2\": null,\n                    \"Address3\": null,\n                    \"Country\": \"IT\",\n                    \"PostalCode\": \"21012\",\n                    \"LastName\": \"Padilla\",\n                    \"Address1\": \"Via Filodrammatici, 2\",\n                    \"City\": \"Milano\"\n                }\n            },\n            \"OrderLineTaxDetail\": {\n                \"IsInformational\": true,\n                \"TaxableAmount\": 1000.00,\n                \"TaxAmount\": 210.00,\n                \"TaxRate\": 0.21,\n                \"TaxTypeId\": \"VAT\"\n            }\n        },\n        {\n            \"DeliveryMethod\": {\n                \"DeliveryMethodId\": \"ShipToAddress\"\n            },\n            \"FulfillmentGroupId\": \"ITPACAdvInv0031\",\n            \"IsExchangeable\": true,\n            \"IsGift\": false,\n            \"IsHazmat\": false,\n            \"IsReturnable\": true,\n            \"IsTaxIncluded\": true,\n            \"ItemColorDescription\": \"BLUE & WHITE\",\n            \"ItemDescription\": \"Kickstream High Rain Boots\",\n            \"ItemId\": \"NVIDIA-H100\",\n            \"ItemSize\": \"39\",\n            \"ItemShortDescription\": \"Kickstream High Rain Boots\",\n            \"ItemTaxCode\": \"standard\",\n            \"OrderLineId\": \"4\",\n            \"OrderLineTotal\": 1000.00,\n            \"ProductClass\": \"Coat\",\n            \"Quantity\": 1.0,\n            \"ShippingMethodId\": \"STD\",\n            \"TotalTaxes\": 210.00,\n            \"UOM\": \"EA\",\n            \"UnitPrice\": 1000.00,\n            \"OrderLineVASInstructions\": [\n                {\n                    \"VasTypeId\": \"Packaging\",\n                    \"VasOptionId\": \"lessisenough\"\n                }\n            ],\n            \"OrderLineChargeDetail\": [\n                {\n                    \"ChargeReferenceId\": \"Packaging\",\n                    \"ChargeTotal\": 0.0,\n                    \"ChargeType\": {\n                        \"ChargeTypeId\": \"Value Added Services\"\n                    },\n                    \"ChargeDisplayName\": \"lessisenough\"\n                }\n            ],\n            \"ShipToAddress\": {\n                \"Address\": {\n                    \"Email\": \"gpadilla@manh.com\",\n                    \"FirstName\": \"Gustavo\",\n                    \"State\": \"IT\",\n                    \"Phone\": \"123456789\",\n                    \"Address2\": null,\n                    \"Address3\": null,\n                    \"Country\": \"IT\",\n                    \"PostalCode\": \"21012\",\n                    \"LastName\": \"Padilla\",\n                    \"Address1\": \"Via Filodrammatici, 2\",\n                    \"City\": \"Milano\"\n                }\n            },\n            \"OrderLineTaxDetail\": {\n                \"IsInformational\": true,\n                \"TaxableAmount\": 1000.00,\n                \"TaxAmount\": 210.00,\n                \"TaxRate\": 0.21,\n                \"TaxTypeId\": \"VAT\"\n            }\n        }\n    ],\n    \"OrderType\": {\n        \"OrderTypeId\": \"CallCenter Order\"\n    },\n    \"Payment\": [\n        {\n            \"PaymentMethod\": [\n                {\n                    \"Amount\": 400.00,\n                    \"CurrencyCode\": \"USD\",\n                    \"CurrentAuthAmount\": 400.00,\n                    \"CurrentFailedAmount\": 0,\n                    \"CurrentRefundAmount\": 0,\n                    \"CurrentSettledAmount\": 400.00,\n                    \"GatewayId\": \"Simulator\",\n                    \"IsCopied\": false,\n                    \"IsModifiable\": false,\n                    \"IsSuspended\": false,\n                    \"PaymentMethodId\": \"\",\n                    \"PaymentTransaction\": [\n                        {\n                            \"PaymentTransactionId\": \"J4CFPKQWFF53W4V6\",\n                            \"PaymentResponseStatus\": {\n                                \"PaymentResponseStatusId\": \"Success\"\n                            },\n                            \"ProcessedAmount\": 400.00,\n                            \"ReconciliationId\": \"J4CFPKQWFF53W4V6\",\n                            \"RequestId\": \"J4CFPKQWFF53W4V6\",\n                            \"RequestedAmount\": 400.00,\n                            \"Status\": {\n                                \"PaymentTransactionStatusId\": \"Closed\"\n                            },\n                            \"TransactionType\": {\n                                \"PaymentTransactionTypeId\": \"Settlement\"\n                            },\n                            \"PaymentTransmissionStatus\": {\n                                \"PaymentTransmissionStatusId\": \"Closed\"\n                            }\n                        }\n                    ],\n                    \"PaymentType\": {\n                        \"PaymentTypeId\": \"Credit Card\"\n                    }\n                }\n            ]\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/order/api/order/order/save",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"order",
+								"api",
+								"order",
+								"order",
+								"save"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Order-Moncler Issue Copy 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"function constructVisualizerPayload() {",
+									"    var res = pm.response.json();",
+									"    ",
+									"    // Parse the Order ID from the response",
+									"    var orderId = res.data.OrderId || \"\"; // Assuming OrderId is in data",
+									"    ",
+									"    // Set the Order ID at the collection level only",
+									"    pm.collectionVariables.set(\"OrderID\", orderId);",
+									"    ",
+									"    return {response: res}; // Return the response if needed for visualization",
+									"}",
+									"",
+									"constructVisualizerPayload(); // Call the function to execute the script",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"AlternateOrderId\": \"\",\n    \"CapturedDate\": \"2024-12-17T10:15:30\",\n    \"CurrencyCode\": \"USD\",\n    \"CustomerEmail\": \"gpadilla@manh.com\",\n    \"CustomerFirstName\": \"Gustavo\",\n    \"CustomerLastName\": \"Padilla\",\n    \"CustomerId\": \"gpadilla@manh.com\",\n    \"CustomerPhone\": \"2025013001\",\n    \"CustomerTypeId\": \"GUEST\",\n    \"IsConfirmed\": true,\n    \"OrderActions\": {\n        \"IsAlreadyPriced\": true,\n        \"IsAlreadyTaxed\": true,\n        \"IsAlreadyCharged\": true,\n        \"IsImport\": false\n    },\n    \"OrderLocale\": \"en\",\n    \"SellingChannel\": {\n        \"SellingChannelId\": \"CallCenter\"\n    },\n    \"DocType\": {\n        \"DocTypeId\": \"CustomerOrder\"\n    },\n    \"OrderChargeDetail\": [\n        {\n            \"IsTaxIncluded\": false,\n            \"ChargeReferenceId\": \"PercOff\",\n            \"Reason\": {\n                \"ReasonId\": \"Discount_Other\"\n            },\n            \"TaxCode\": \"Discount\",\n            \"IsReturnCharge\": false,\n            \"ChargeDetailId\": \"\",\n            \"ChargePercent\": -90,\n            \"ChargeTotal\": \"\",\n            \"Comments\": \"\",\n            \"TaxableAmount\": null,\n            \"RequestedAmount\": null,\n            \"IsOverridden\": false,\n            \"IsPostReturn\": false,\n            \"IsOrderDiscount\": false,\n            \"ChargeSubType\": null,\n            \"ChargeSequence\": 0,\n            \"IsInformational\": false,\n            \"DiscountOn\": {\n                \"DiscountOnId\": \"Order\"\n            },\n            \"ChargeType\": {\n                \"ChargeTypeId\": \"Appeasement\"\n            }\n        }\n    ],\n    \"OrderLine\": [\n        {\n            \"DeliveryMethod\": {\n                \"DeliveryMethodId\": \"ShipToAddress\"\n            },\n            \"FulfillmentGroupId\": \"ITPACAdvInv0031\",\n            \"IsExchangeable\": true,\n            \"IsGift\": false,\n            \"IsHazmat\": false,\n            \"IsReturnable\": true,\n            \"IsTaxIncluded\": true,\n            \"ItemId\": \"Diamond_Pendant-99100-Blue-L\",\n            \"ItemTaxCode\": \"standard\",\n            \"OrderLineId\": \"1\",\n            \"OrderLineTotal\": 1000.00,\n            \"ProductClass\": \"Coat\",\n            \"Quantity\": 1.0,\n            \"ShippingMethodId\": \"STD\",\n            \"TotalTaxes\": 210.00,\n            \"UOM\": \"EA\",\n            \"UnitPrice\": 1000.00,\n            \"OrderLineChargeDetail\": [\n                {\n                    \"ChargeReferenceId\": \"Packaging\",\n                    \"ChargeTotal\": 0.0,\n                    \"ChargeType\": {\n                        \"ChargeTypeId\": \"Value Added Services\"\n                    },\n                    \"ChargeDisplayName\": \"lessisenough\"\n                }\n            ],\n            \"ShipToAddress\": {\n                \"Address\": {\n                    \"Email\": \"gpadilla@manh.com\",\n                    \"FirstName\": \"Gustavo\",\n                    \"State\": \"IT\",\n                    \"Phone\": \"123456789\",\n                    \"Address2\": null,\n                    \"Address3\": null,\n                    \"Country\": \"IT\",\n                    \"PostalCode\": \"21012\",\n                    \"LastName\": \"Padilla\",\n                    \"Address1\": \"Via Filodrammatici, 2\",\n                    \"City\": \"Milano\"\n                }\n            },\n            \"OrderLineTaxDetail\": {\n                \"IsInformational\": true,\n                \"TaxableAmount\": 1000.00,\n                \"TaxAmount\": 210.00,\n                \"TaxRate\": 0.21,\n                \"TaxTypeId\": \"VAT\"\n            }\n        },\n        {\n            \"DeliveryMethod\": {\n                \"DeliveryMethodId\": \"ShipToAddress\"\n            },\n            \"FulfillmentGroupId\": \"ITPACAdvInv0031\",\n            \"IsExchangeable\": true,\n            \"IsGift\": false,\n            \"IsHazmat\": false,\n            \"IsReturnable\": true,\n            \"IsTaxIncluded\": true,\n            \"ItemColorDescription\": \"BLUE & WHITE\",\n            \"ItemDescription\": \"Kickstream High Rain Boots\",\n            \"ItemId\": \"Diamond_Pendant-99100-Blue-L\",\n            \"ItemSize\": \"39\",\n            \"ItemShortDescription\": \"Kickstream High Rain Boots\",\n            \"ItemTaxCode\": \"standard\",\n            \"OrderLineId\": \"2\",\n            \"OrderLineTotal\": 1000.00,\n            \"ProductClass\": \"Coat\",\n            \"Quantity\": 1.0,\n            \"ShippingMethodId\": \"STD\",\n            \"TotalTaxes\": 210.00,\n            \"UOM\": \"EA\",\n            \"UnitPrice\": 1000.00,\n            \"OrderLineVASInstructions\": [\n                {\n                    \"VasTypeId\": \"Packaging\",\n                    \"VasOptionId\": \"lessisenough\"\n                }\n            ],\n            \"OrderLineChargeDetail\": [\n                {\n                    \"ChargeReferenceId\": \"Packaging\",\n                    \"ChargeTotal\": 0.0,\n                    \"ChargeType\": {\n                        \"ChargeTypeId\": \"Value Added Services\"\n                    },\n                    \"ChargeDisplayName\": \"lessisenough\"\n                }\n            ],\n            \"ShipToAddress\": {\n                \"Address\": {\n                    \"Email\": \"gpadilla@manh.com\",\n                    \"FirstName\": \"Gustavo\",\n                    \"State\": \"IT\",\n                    \"Phone\": \"123456789\",\n                    \"Address2\": null,\n                    \"Address3\": null,\n                    \"Country\": \"IT\",\n                    \"PostalCode\": \"21012\",\n                    \"LastName\": \"Padilla\",\n                    \"Address1\": \"Via Filodrammatici, 2\",\n                    \"City\": \"Milano\"\n                }\n            },\n            \"OrderLineTaxDetail\": {\n                \"IsInformational\": true,\n                \"TaxableAmount\": 1000.00,\n                \"TaxAmount\": 210.00,\n                \"TaxRate\": 0.21,\n                \"TaxTypeId\": \"VAT\"\n            }\n        },\n        {\n            \"DeliveryMethod\": {\n                \"DeliveryMethodId\": \"ShipToAddress\"\n            },\n            \"FulfillmentGroupId\": \"ITPACAdvInv0031\",\n            \"IsExchangeable\": true,\n            \"IsGift\": false,\n            \"IsHazmat\": false,\n            \"IsReturnable\": true,\n            \"IsTaxIncluded\": true,\n            \"ItemColorDescription\": \"BLUE & WHITE\",\n            \"ItemDescription\": \"Kickstream High Rain Boots\",\n            \"ItemId\": \"Diamond_Pendant-99100-Blue-L\",\n            \"ItemSize\": \"39\",\n            \"ItemShortDescription\": \"Kickstream High Rain Boots\",\n            \"ItemTaxCode\": \"standard\",\n            \"OrderLineId\": \"3\",\n            \"OrderLineTotal\": 1000.00,\n            \"ProductClass\": \"Coat\",\n            \"Quantity\": 1.0,\n            \"ShippingMethodId\": \"STD\",\n            \"TotalTaxes\": 210.00,\n            \"UOM\": \"EA\",\n            \"UnitPrice\": 1000.00,\n            \"OrderLineVASInstructions\": [\n                {\n                    \"VasTypeId\": \"Packaging\",\n                    \"VasOptionId\": \"lessisenough\"\n                }\n            ],\n            \"OrderLineChargeDetail\": [\n                {\n                    \"ChargeReferenceId\": \"Packaging\",\n                    \"ChargeTotal\": 0.0,\n                    \"ChargeType\": {\n                        \"ChargeTypeId\": \"Value Added Services\"\n                    },\n                    \"ChargeDisplayName\": \"lessisenough\"\n                }\n            ],\n            \"ShipToAddress\": {\n                \"Address\": {\n                    \"Email\": \"gpadilla@manh.com\",\n                    \"FirstName\": \"Gustavo\",\n                    \"State\": \"IT\",\n                    \"Phone\": \"123456789\",\n                    \"Address2\": null,\n                    \"Address3\": null,\n                    \"Country\": \"IT\",\n                    \"PostalCode\": \"21012\",\n                    \"LastName\": \"Padilla\",\n                    \"Address1\": \"Via Filodrammatici, 2\",\n                    \"City\": \"Milano\"\n                }\n            },\n            \"OrderLineTaxDetail\": {\n                \"IsInformational\": true,\n                \"TaxableAmount\": 1000.00,\n                \"TaxAmount\": 210.00,\n                \"TaxRate\": 0.21,\n                \"TaxTypeId\": \"VAT\"\n            }\n        },\n        {\n            \"DeliveryMethod\": {\n                \"DeliveryMethodId\": \"ShipToAddress\"\n            },\n            \"FulfillmentGroupId\": \"ITPACAdvInv0031\",\n            \"IsExchangeable\": true,\n            \"IsGift\": false,\n            \"IsHazmat\": false,\n            \"IsReturnable\": true,\n            \"IsTaxIncluded\": true,\n            \"ItemColorDescription\": \"BLUE & WHITE\",\n            \"ItemDescription\": \"Kickstream High Rain Boots\",\n            \"ItemId\": \"Diamond_Pendant-99100-Blue-L\",\n            \"ItemSize\": \"39\",\n            \"ItemShortDescription\": \"Kickstream High Rain Boots\",\n            \"ItemTaxCode\": \"standard\",\n            \"OrderLineId\": \"4\",\n            \"OrderLineTotal\": 1000.00,\n            \"ProductClass\": \"Coat\",\n            \"Quantity\": 1.0,\n            \"ShippingMethodId\": \"STD\",\n            \"TotalTaxes\": 210.00,\n            \"UOM\": \"EA\",\n            \"UnitPrice\": 1000.00,\n            \"OrderLineVASInstructions\": [\n                {\n                    \"VasTypeId\": \"Packaging\",\n                    \"VasOptionId\": \"lessisenough\"\n                }\n            ],\n            \"OrderLineChargeDetail\": [\n                {\n                    \"ChargeReferenceId\": \"Packaging\",\n                    \"ChargeTotal\": 0.0,\n                    \"ChargeType\": {\n                        \"ChargeTypeId\": \"Value Added Services\"\n                    },\n                    \"ChargeDisplayName\": \"lessisenough\"\n                }\n            ],\n            \"ShipToAddress\": {\n                \"Address\": {\n                    \"Email\": \"gpadilla@manh.com\",\n                    \"FirstName\": \"Gustavo\",\n                    \"State\": \"IT\",\n                    \"Phone\": \"123456789\",\n                    \"Address2\": null,\n                    \"Address3\": null,\n                    \"Country\": \"IT\",\n                    \"PostalCode\": \"21012\",\n                    \"LastName\": \"Padilla\",\n                    \"Address1\": \"Via Filodrammatici, 2\",\n                    \"City\": \"Milano\"\n                }\n            },\n            \"OrderLineTaxDetail\": {\n                \"IsInformational\": true,\n                \"TaxableAmount\": 1000.00,\n                \"TaxAmount\": 210.00,\n                \"TaxRate\": 0.21,\n                \"TaxTypeId\": \"VAT\"\n            }\n        }\n    ],\n    \"OrderType\": {\n        \"OrderTypeId\": \"CallCenter Order\"\n    },\n    \"Payment\": [\n        {\n            \"PaymentMethod\": [\n                {\n                    \"Amount\": 400.00,\n                    \"CurrencyCode\": \"USD\",\n                    \"CurrentAuthAmount\": 400.00,\n                    \"CurrentFailedAmount\": 0,\n                    \"CurrentRefundAmount\": 0,\n                    \"CurrentSettledAmount\": 400.00,\n                    \"GatewayId\": \"Simulator\",\n                    \"IsCopied\": false,\n                    \"IsModifiable\": false,\n                    \"IsSuspended\": false,\n                    \"PaymentMethodId\": \"\",\n                    \"PaymentTransaction\": [\n                        {\n                            \"PaymentTransactionId\": \"J4CFPKQWFF53W4V6\",\n                            \"PaymentResponseStatus\": {\n                                \"PaymentResponseStatusId\": \"Success\"\n                            },\n                            \"ProcessedAmount\": 400.00,\n                            \"ReconciliationId\": \"J4CFPKQWFF53W4V6\",\n                            \"RequestId\": \"J4CFPKQWFF53W4V6\",\n                            \"RequestedAmount\": 400.00,\n                            \"Status\": {\n                                \"PaymentTransactionStatusId\": \"Closed\"\n                            },\n                            \"TransactionType\": {\n                                \"PaymentTransactionTypeId\": \"Settlement\"\n                            },\n                            \"PaymentTransmissionStatus\": {\n                                \"PaymentTransmissionStatusId\": \"Closed\"\n                            }\n                        }\n                    ],\n                    \"PaymentType\": {\n                        \"PaymentTypeId\": \"Credit Card\"\n                    }\n                }\n            ]\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/order/api/order/order/save",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"order",
+								"api",
+								"order",
+								"order",
+								"save"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Order-Moncler Issue Flat Appeasement",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"function constructVisualizerPayload() {",
+									"    var res = pm.response.json();",
+									"    ",
+									"    // Parse the Order ID from the response",
+									"    var orderId = res.data.OrderId || \"\"; // Assuming OrderId is in data",
+									"    ",
+									"    // Set the Order ID at the collection level only",
+									"    pm.collectionVariables.set(\"OrderID\", orderId);",
+									"    ",
+									"    return {response: res}; // Return the response if needed for visualization",
+									"}",
+									"",
+									"constructVisualizerPayload(); // Call the function to execute the script",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"AlternateOrderId\": \"\",\n    \"CapturedDate\": \"2024-12-17T10:15:30\",\n    \"CurrencyCode\": \"USD\",\n    \"CustomerEmail\": \"gpadilla@manh.com\",\n    \"CustomerFirstName\": \"Gustavo\",\n    \"CustomerLastName\": \"Padilla\",\n    \"CustomerId\": \"gpadilla@manh.com\",\n    \"CustomerPhone\": \"2025013001\",\n    \"CustomerTypeId\": \"GUEST\",\n    \"IsConfirmed\": true,\n    \"OrderActions\": {\n        \"IsAlreadyPriced\": true,\n        \"IsAlreadyTaxed\": true,\n        \"IsAlreadyCharged\": true,\n        \"IsImport\": false\n    },\n    \"OrderLocale\": \"en\",\n    \"SellingChannel\": {\n        \"SellingChannelId\": \"CallCenter\"\n    },\n    \"DocType\": {\n        \"DocTypeId\": \"CustomerOrder\"\n    },\n    \"OrderChargeDetail\": [\n        {\n            \"IsTaxIncluded\": false,\n            \"ChargeReferenceId\": \"PercOff\",\n            \"Reason\": {\n                \"ReasonId\": \"Discount_Other\"\n            },\n            \"TaxCode\": \"Discount\",\n            \"IsReturnCharge\": false,\n            \"ChargeDetailId\": \"\",\n            \"ChargePercent\": -90,\n            \"ChargeTotal\": \"\",\n            \"Comments\": \"\",\n            \"TaxableAmount\": null,\n            \"RequestedAmount\": null,\n            \"IsOverridden\": false,\n            \"IsPostReturn\": false,\n            \"IsOrderDiscount\": false,\n            \"ChargeSubType\": null,\n            \"ChargeSequence\": 0,\n            \"IsInformational\": false,\n            \"DiscountOn\": {\n                \"DiscountOnId\": \"Order\"\n            },\n            \"ChargeType\": {\n                \"ChargeTypeId\": \"Appeasement\"\n            }\n        }\n    ],\n    \"OrderLine\": [\n        {\n            \"DeliveryMethod\": {\n                \"DeliveryMethodId\": \"ShipToAddress\"\n            },\n            \"FulfillmentGroupId\": \"ITPACAdvInv0031\",\n            \"IsExchangeable\": true,\n            \"IsGift\": false,\n            \"IsHazmat\": false,\n            \"IsReturnable\": true,\n            \"IsTaxIncluded\": true,\n            \"ItemId\": \"Diamond_Pendant-99100-Blue-L\",\n            \"ItemTaxCode\": \"standard\",\n            \"OrderLineId\": \"1\",\n            \"OrderLineTotal\": 1000.00,\n            \"ProductClass\": \"Coat\",\n            \"Quantity\": 1.0,\n            \"ShippingMethodId\": \"STD\",\n            \"TotalTaxes\": 210.00,\n            \"UOM\": \"EA\",\n            \"UnitPrice\": 1000.00,\n            \"OrderLineChargeDetail\": [\n                {\n                    \"ChargeReferenceId\": \"Packaging\",\n                    \"ChargeTotal\": 0.0,\n                    \"ChargeType\": {\n                        \"ChargeTypeId\": \"Value Added Services\"\n                    },\n                    \"ChargeDisplayName\": \"lessisenough\"\n                }\n            ],\n            \"ShipToAddress\": {\n                \"Address\": {\n                    \"Email\": \"gpadilla@manh.com\",\n                    \"FirstName\": \"Gustavo\",\n                    \"State\": \"IT\",\n                    \"Phone\": \"123456789\",\n                    \"Address2\": null,\n                    \"Address3\": null,\n                    \"Country\": \"IT\",\n                    \"PostalCode\": \"21012\",\n                    \"LastName\": \"Padilla\",\n                    \"Address1\": \"Via Filodrammatici, 2\",\n                    \"City\": \"Milano\"\n                }\n            },\n            \"OrderLineTaxDetail\": {\n                \"IsInformational\": true,\n                \"TaxableAmount\": 1000.00,\n                \"TaxAmount\": 210.00,\n                \"TaxRate\": 0.21,\n                \"TaxTypeId\": \"VAT\"\n            }\n        },\n        {\n            \"DeliveryMethod\": {\n                \"DeliveryMethodId\": \"ShipToAddress\"\n            },\n            \"FulfillmentGroupId\": \"ITPACAdvInv0031\",\n            \"IsExchangeable\": true,\n            \"IsGift\": false,\n            \"IsHazmat\": false,\n            \"IsReturnable\": true,\n            \"IsTaxIncluded\": true,\n            \"ItemColorDescription\": \"BLUE & WHITE\",\n            \"ItemDescription\": \"Kickstream High Rain Boots\",\n            \"ItemId\": \"Diamond_Pendant-99100-Blue-L\",\n            \"ItemSize\": \"39\",\n            \"ItemShortDescription\": \"Kickstream High Rain Boots\",\n            \"ItemTaxCode\": \"standard\",\n            \"OrderLineId\": \"2\",\n            \"OrderLineTotal\": 1000.00,\n            \"ProductClass\": \"Coat\",\n            \"Quantity\": 1.0,\n            \"ShippingMethodId\": \"STD\",\n            \"TotalTaxes\": 210.00,\n            \"UOM\": \"EA\",\n            \"UnitPrice\": 1000.00,\n            \"OrderLineVASInstructions\": [\n                {\n                    \"VasTypeId\": \"Packaging\",\n                    \"VasOptionId\": \"lessisenough\"\n                }\n            ],\n            \"OrderLineChargeDetail\": [\n                {\n                    \"ChargeReferenceId\": \"Packaging\",\n                    \"ChargeTotal\": 0.0,\n                    \"ChargeType\": {\n                        \"ChargeTypeId\": \"Value Added Services\"\n                    },\n                    \"ChargeDisplayName\": \"lessisenough\"\n                }\n            ],\n            \"ShipToAddress\": {\n                \"Address\": {\n                    \"Email\": \"gpadilla@manh.com\",\n                    \"FirstName\": \"Gustavo\",\n                    \"State\": \"IT\",\n                    \"Phone\": \"123456789\",\n                    \"Address2\": null,\n                    \"Address3\": null,\n                    \"Country\": \"IT\",\n                    \"PostalCode\": \"21012\",\n                    \"LastName\": \"Padilla\",\n                    \"Address1\": \"Via Filodrammatici, 2\",\n                    \"City\": \"Milano\"\n                }\n            },\n            \"OrderLineTaxDetail\": {\n                \"IsInformational\": true,\n                \"TaxableAmount\": 1000.00,\n                \"TaxAmount\": 210.00,\n                \"TaxRate\": 0.21,\n                \"TaxTypeId\": \"VAT\"\n            }\n        },\n        {\n            \"DeliveryMethod\": {\n                \"DeliveryMethodId\": \"ShipToAddress\"\n            },\n            \"FulfillmentGroupId\": \"ITPACAdvInv0031\",\n            \"IsExchangeable\": true,\n            \"IsGift\": false,\n            \"IsHazmat\": false,\n            \"IsReturnable\": true,\n            \"IsTaxIncluded\": true,\n            \"ItemColorDescription\": \"BLUE & WHITE\",\n            \"ItemDescription\": \"Kickstream High Rain Boots\",\n            \"ItemId\": \"Diamond_Pendant-99100-Blue-L\",\n            \"ItemSize\": \"39\",\n            \"ItemShortDescription\": \"Kickstream High Rain Boots\",\n            \"ItemTaxCode\": \"standard\",\n            \"OrderLineId\": \"3\",\n            \"OrderLineTotal\": 1000.00,\n            \"ProductClass\": \"Coat\",\n            \"Quantity\": 1.0,\n            \"ShippingMethodId\": \"STD\",\n            \"TotalTaxes\": 210.00,\n            \"UOM\": \"EA\",\n            \"UnitPrice\": 1000.00,\n            \"OrderLineVASInstructions\": [\n                {\n                    \"VasTypeId\": \"Packaging\",\n                    \"VasOptionId\": \"lessisenough\"\n                }\n            ],\n            \"OrderLineChargeDetail\": [\n                {\n                    \"ChargeReferenceId\": \"Packaging\",\n                    \"ChargeTotal\": 0.0,\n                    \"ChargeType\": {\n                        \"ChargeTypeId\": \"Value Added Services\"\n                    },\n                    \"ChargeDisplayName\": \"lessisenough\"\n                }\n            ],\n            \"ShipToAddress\": {\n                \"Address\": {\n                    \"Email\": \"gpadilla@manh.com\",\n                    \"FirstName\": \"Gustavo\",\n                    \"State\": \"IT\",\n                    \"Phone\": \"123456789\",\n                    \"Address2\": null,\n                    \"Address3\": null,\n                    \"Country\": \"IT\",\n                    \"PostalCode\": \"21012\",\n                    \"LastName\": \"Padilla\",\n                    \"Address1\": \"Via Filodrammatici, 2\",\n                    \"City\": \"Milano\"\n                }\n            },\n            \"OrderLineTaxDetail\": {\n                \"IsInformational\": true,\n                \"TaxableAmount\": 1000.00,\n                \"TaxAmount\": 210.00,\n                \"TaxRate\": 0.21,\n                \"TaxTypeId\": \"VAT\"\n            }\n        },\n        {\n            \"DeliveryMethod\": {\n                \"DeliveryMethodId\": \"ShipToAddress\"\n            },\n            \"FulfillmentGroupId\": \"ITPACAdvInv0031\",\n            \"IsExchangeable\": true,\n            \"IsGift\": false,\n            \"IsHazmat\": false,\n            \"IsReturnable\": true,\n            \"IsTaxIncluded\": true,\n            \"ItemColorDescription\": \"BLUE & WHITE\",\n            \"ItemDescription\": \"Kickstream High Rain Boots\",\n            \"ItemId\": \"Diamond_Pendant-99100-Blue-L\",\n            \"ItemSize\": \"39\",\n            \"ItemShortDescription\": \"Kickstream High Rain Boots\",\n            \"ItemTaxCode\": \"standard\",\n            \"OrderLineId\": \"4\",\n            \"OrderLineTotal\": 1000.00,\n            \"ProductClass\": \"Coat\",\n            \"Quantity\": 1.0,\n            \"ShippingMethodId\": \"STD\",\n            \"TotalTaxes\": 210.00,\n            \"UOM\": \"EA\",\n            \"UnitPrice\": 1000.00,\n            \"OrderLineVASInstructions\": [\n                {\n                    \"VasTypeId\": \"Packaging\",\n                    \"VasOptionId\": \"lessisenough\"\n                }\n            ],\n            \"OrderLineChargeDetail\": [\n                {\n                    \"ChargeReferenceId\": \"Packaging\",\n                    \"ChargeTotal\": 0.0,\n                    \"ChargeType\": {\n                        \"ChargeTypeId\": \"Value Added Services\"\n                    },\n                    \"ChargeDisplayName\": \"lessisenough\"\n                }\n            ],\n            \"ShipToAddress\": {\n                \"Address\": {\n                    \"Email\": \"gpadilla@manh.com\",\n                    \"FirstName\": \"Gustavo\",\n                    \"State\": \"IT\",\n                    \"Phone\": \"123456789\",\n                    \"Address2\": null,\n                    \"Address3\": null,\n                    \"Country\": \"IT\",\n                    \"PostalCode\": \"21012\",\n                    \"LastName\": \"Padilla\",\n                    \"Address1\": \"Via Filodrammatici, 2\",\n                    \"City\": \"Milano\"\n                }\n            },\n            \"OrderLineTaxDetail\": {\n                \"IsInformational\": true,\n                \"TaxableAmount\": 1000.00,\n                \"TaxAmount\": 210.00,\n                \"TaxRate\": 0.21,\n                \"TaxTypeId\": \"VAT\"\n            }\n        }\n    ],\n    \"OrderType\": {\n        \"OrderTypeId\": \"CallCenter Order\"\n    },\n    \"Payment\": [\n        {\n            \"PaymentMethod\": [\n                {\n                    \"Amount\": 400.00,\n                    \"CurrencyCode\": \"USD\",\n                    \"CurrentAuthAmount\": 400.00,\n                    \"CurrentFailedAmount\": 0,\n                    \"CurrentRefundAmount\": 0,\n                    \"CurrentSettledAmount\": 400.00,\n                    \"GatewayId\": \"Simulator\",\n                    \"IsCopied\": false,\n                    \"IsModifiable\": false,\n                    \"IsSuspended\": false,\n                    \"PaymentMethodId\": \"\",\n                    \"PaymentTransaction\": [\n                        {\n                            \"PaymentTransactionId\": \"J4CFPKQWFF53W4V6\",\n                            \"PaymentResponseStatus\": {\n                                \"PaymentResponseStatusId\": \"Success\"\n                            },\n                            \"ProcessedAmount\": 400.00,\n                            \"ReconciliationId\": \"J4CFPKQWFF53W4V6\",\n                            \"RequestId\": \"J4CFPKQWFF53W4V6\",\n                            \"RequestedAmount\": 400.00,\n                            \"Status\": {\n                                \"PaymentTransactionStatusId\": \"Closed\"\n                            },\n                            \"TransactionType\": {\n                                \"PaymentTransactionTypeId\": \"Settlement\"\n                            },\n                            \"PaymentTransmissionStatus\": {\n                                \"PaymentTransmissionStatusId\": \"Closed\"\n                            }\n                        }\n                    ],\n                    \"PaymentType\": {\n                        \"PaymentTypeId\": \"Credit Card\"\n                    }\n                }\n            ]\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/order/api/order/order/save",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"order",
+								"api",
+								"order",
+								"order",
+								"save"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Short Order- Moncler ",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"OrderEvent\": [\n        {\n            \"EventTypeId\": \"Short\",\n            \"Item\": \"NVIDIA\",\n            \"Quantity\": 1,\n            \"ReleaseId\": \"{{ReleaseID}}\",\n            \"ReleaseLineId\": \"4\",\n            \"ShortReasonId\": \"1000.000\",\n            \"UOM\": \"EA\"\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/order/api/order/orderevent/receive",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"order",
+								"api",
+								"order",
+								"orderevent",
+								"receive"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Ship Order - Moncler",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"OrderEvent\": [\n        {\n            \"EventTypeId\": \"Ship\",\n            \"Item\": \"Diamond_Pendant-99100-Blue-L\",\n            \"Quantity\": 1,\n            \"ReleaseId\": \"CALLCENTER1912749538080166419691\",\n            \"ReleaseLineId\": \"3\",\n            \"UOM\": \"EA\",\n            \"FulfillmentInfo\": {\n                \"EventDate\": \"2025-05-22T14:11:53\",\n                \"PackageDetailId\": \"CALLCENTER1912749538080166419691\",\n                \"PackageId\": \"CALLCENTER1912749538080166419691_2100-48-912-48\",\n                \"FulfillmentId\": \"FUL-CALLCENTER1912749538080166419691\",\n                \"SerialNumber\": \"8053308449318000621000158\",\n                \"ServiceLevelCode\": \"EXP\",\n                \"ShipmentId\": \"SHIP-CALLCENTER1912749538080166419691\"\n            }\n        },\n        {\n            \"EventTypeId\": \"Ship\",\n            \"Item\": \"Diamond_Pendant-99100-Blue-L\",\n            \"Quantity\": 1,\n            \"ReleaseId\": \"CALLCENTER1912749538080166419691\",\n            \"ReleaseLineId\": \"2\",\n            \"UOM\": \"EA\",\n            \"FulfillmentInfo\": {\n                \"EventDate\": \"2025-05-22T14:11:53\",\n                \"PackageDetailId\": \"CALLCENTER1912749538080166419691\",\n                \"PackageId\": \"CALLCENTER1912749538080166419691_2100-48-912-48\",\n                \"FulfillmentId\": \"FUL-CALLCENTER1912749538080166419691\",\n                \"SerialNumber\": \"8053308449301000621000221\",\n                \"ServiceLevelCode\": \"EXP\",\n                \"ShipmentId\": \"SHIP-CALLCENTER1912749538080166419691\"\n            }\n        },\n        {\n            \"EventTypeId\": \"Ship\",\n            \"Item\": \"Diamond_Pendant-99100-Blue-L\",\n            \"Quantity\": 1,\n            \"ReleaseId\": \"CALLCENTER1912749538080166419691\",\n            \"ReleaseLineId\": \"1\",\n            \"UOM\": \"EA\",\n            \"FulfillmentInfo\": {\n                \"EventDate\": \"2025-05-22T14:11:53\",\n                \"PackageDetailId\": \"CALLCENTER1912749538080166419691\",\n                \"PackageId\": \"CALLCENTER1912749538080166419691_2100-48-912-48\",\n                \"FulfillmentId\": \"FUL-CALLCENTER1912749538080166419691\",\n                \"SerialNumber\": \"8053308449318000621000157\",\n                \"ServiceLevelCode\": \"EXP\",\n                \"ShipmentId\": \"SHIP-CALLCENTER1912749538080166419691\"\n            }\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/order/api/order/orderevent/receive",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"order",
+								"api",
+								"order",
+								"orderevent",
+								"receive"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Fetch Order",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"let useTemplate = pm.collectionVariables.get(\"UseTemplateMode\");",
+							"",
+							"if (useTemplate === \"true\") {",
+							"    pm.collectionVariables.set(\"DynamicTemplate\", JSON.stringify({",
+							"        \"InvoiceTotal\": null,",
+							"        \"OrderTotal\": null,",
+							"        \"ReleaseId\": null,",
+							"        \"MaxFulfillmentStatusId\": null,",
+							"        \"PaymentStatus\": {",
+							"                \"StatusId\": null",
+							"            },",
+							"        \"Invoice\": [",
+							"                ",
+							"            ]",
+							"    }));",
+							"} else {",
+							"    pm.collectionVariables.set(\"DynamicTemplate\", \"null\");",
+							"}",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"Query\": \"OrderId='{{OrderID}}'\",\n  \"Sort\": {\n    \"CreatedTimestamp\": \"desc\"\n  },\n  \"Template\": {{DynamicTemplate}}\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}/order/api/order/order/search",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"order",
+						"api",
+						"order",
+						"order",
+						"search"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Fetch Order W/ Payment Info",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"let useTemplate = pm.environment.get(\"UseTemplateMode\");",
+							"",
+							"if (useTemplate === \"true\") {",
+							"    pm.collectionVariables.set(\"DynamicTemplate\", JSON.stringify({",
+							"        \"OrderId\": null,",
+							"        \"OrderLine\": {",
+							"            \"OrderLineId\": null,",
+							"            \"ItemId\": null",
+							"        },",
+							"        \"ReleaseId\": null,",
+							"        \"FullfillmentStatus\": null",
+							"    }));",
+							"} else {",
+							"    pm.collectionVariables.set(\"DynamicTemplate\", \"null\");",
+							"}",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{url}}/order/api/order/order/orderId/{{OrderID}}?templateName=FiscalTemplate",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"order",
+						"api",
+						"order",
+						"order",
+						"orderId",
+						"{{OrderID}}"
+					],
+					"query": [
+						{
+							"key": "templateName",
+							"value": "FiscalTemplate"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Trigger Auto Write Off",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{url}}/order/api/order/internal/order/orderId/{{OrderID}}/writeOff?mode=automatic&preview=false",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"order",
+						"api",
+						"order",
+						"internal",
+						"order",
+						"orderId",
+						"{{OrderID}}",
+						"writeOff"
+					],
+					"query": [
+						{
+							"key": "mode",
+							"value": "automatic"
+						},
+						{
+							"key": "preview",
+							"value": "false"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Fetch Order Audit",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{url}}/order/api/audit/{{OrderID}}?format=V2",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"order",
+						"api",
+						"audit",
+						"{{OrderID}}"
+					],
+					"query": [
+						{
+							"key": "format",
+							"value": "V2"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Fetch Release Config",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"Size\":10000}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://steven01.cp.manh.cloud/omnifacade/api/ordermgmtconfig/order/releaseConfig/search",
+					"protocol": "https",
+					"host": [
+						"steven01",
+						"cp",
+						"manh",
+						"cloud"
+					],
+					"path": [
+						"omnifacade",
+						"api",
+						"ordermgmtconfig",
+						"order",
+						"releaseConfig",
+						"search"
+					],
+					"query": [
+						{
+							"key": "Size",
+							"value": "100",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "UseTemplateMode",
+			"value": "false",
+			"type": "string"
+		},
+		{
+			"key": "DynamicTemplate",
+			"value": "null",
+			"type": "string"
+		},
+		{
+			"key": "OrderID",
+			"value": ""
+		}
+	]
+}

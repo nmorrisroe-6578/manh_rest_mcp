@@ -1,0 +1,86 @@
+{
+  "environment": {
+    "name": "Live Tenant Environment",
+    "description": "Configuration built from real tenant API data",
+    "version": "2.0",
+    "built_at": "2025-09-17T13:31:26.801787Z"
+  },
+  "payment_test_cards": {
+    "valid": {
+      "number": "4111111111111111",
+      "expiry": "12/25",
+      "cvv": "123",
+      "name": "Test Customer"
+    },
+    "fraud": {
+      "number": "4000000000000002",
+      "expiry": "12/25",
+      "cvv": "123",
+      "name": "Fraud Test"
+    },
+    "fail_settle": {
+      "number": "4000000000000119",
+      "expiry": "12/25",
+      "cvv": "123",
+      "name": "Fail Settle"
+    }
+  },
+  "default_customer": {
+    "FirstName": "Test",
+    "LastName": "Customer",
+    "Email": "test.customer@example.com",
+    "Phone": "(555) 123-4567",
+    "Address": {
+      "Address1": "123 Test Street",
+      "City": "Test City",
+      "State": "NY",
+      "PostalCode": "12345",
+      "Country": "US"
+    }
+  },
+  "enterprise_codes": {
+    "default": "DEFAULT",
+    "alternatives": []
+  },
+  "currencies": {
+    "default": "USD",
+    "supported": [
+      "USD",
+      "EUR",
+      "GBP",
+      "CAD"
+    ]
+  },
+  "skus": {
+    "historical": [
+      {
+        "id": "Perfume-25",
+        "name": "Perfume-25",
+        "category": "historical",
+        "price": 99.99,
+        "description": "Discovered from recent orders"
+      },
+      {
+        "id": "Tops-13153-Blue-L",
+        "name": "Tops-13153-Blue-L",
+        "category": "historical",
+        "price": 99.99,
+        "description": "Discovered from recent orders"
+      }
+    ]
+  },
+  "order_types": {
+    "default": "CallCenter Order",
+    "alternatives": [
+      "Web Order",
+      "API Order"
+    ]
+  },
+  "doc_types": {
+    "default": "CustomerOrder",
+    "alternatives": [
+      "ReturnOrder",
+      "ExchangeOrder"
+    ]
+  }
+}
